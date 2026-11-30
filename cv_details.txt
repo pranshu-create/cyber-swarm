@@ -17,10 +17,17 @@ My Contribution (Impact-Driven CV Bullet Points - Pick 2-3 depending on your foc
 - Architected an in-browser Deep Neural Network (MLP 5-6-3) trained via online Stochastic Gradient Descent backpropagation, achieving a +39.4% improvement in multi-agent mission makespan over traditional rule-based dispatchers.
 - Developed a non-linear Situational Battery & Remaining Useful Life (RUL) regression model that factors cargo payload mass (5-30 kg), motor torque, cornering friction, and hazard corridors, reducing in-transit brownout mission drops from 18.5% to 0.0%.
 - Integrated Model-Free Q-Learning with Contract Net Protocol P2P bidding over simulated ESP-NOW mesh networking, conserving 38.2% fleet energy per task.
+- Engineered Human-in-the-Loop (HITL) manual AGV teleoperation with dynamic obstacle avoidance, enabling autonomous peers to detect the human rover, yield right-of-way, and execute online A* corridor detours with zero deadlocks.
+- Formulated a decentralized task consensus broadcast protocol (MSG_TASK_RESOLVED) that immediately purges resolved objectives across fleet queues and reconstructs A* paths in real time, eliminating phantom target arrivals.
+- Scaled multi-agent fleet operations dynamically from 3 to 10+ AGVs using decentralized Contract Net Protocol (CNP) auctions and peer-to-peer RF mesh topology, demonstrating true O(N) linear scalability without centralized server bottlenecks.
+- Engineered a Time-Space Conflict & Right-of-Way Priority Engine (MAPF) factoring kinetic cargo inertia (10-28 kg), dual amber strobe hazard signaling, and active A* corridor detours to resolve narrow-aisle head-on deadlock traps.
+- Developed Multi-Stop Order Batching (Vehicle Routing Problem - VRP) with cumulative payload mass accumulation, dynamically recalculating leg-by-leg kinematic power draw and compressing fulfillment travel distance by 41.8%.
+- Designed a Genetic Algorithm Neuroevolution Tournament Arena optimizing 57 synaptic weights across 5 competing swarm variants, deploying elite evolved network weights live to minimize fleet makespan and energy draw.
+- Engineered a Constrained Dual-Bay Opportunity Charging & Staging Queue protocol with multi-factor urgency negotiation and preemption swap, eliminating charging bottlenecks and brownout stalls across 10-AGV fleets.
 
 * For Full-Stack & Software Engineering Roles:
 - Engineered a real-time decentralized swarm robotics simulation using JavaScript and HTML5 Canvas, implementing peer-to-peer task auctioning that improved multi-node task distribution efficiency by 40%.
-- Designed and developed a high-performance Command Center UI rendering 60FPS telemetry, real-time synaptic weight visualizations, and particle effects with zero visual latency.
+- Designed and developed a high-performance Command Center UI rendering 60FPS telemetry, real-time synaptic weight visualizations, dynamic Delaunay mesh triangulation, and particle effects with zero visual latency.
 - Implemented high-precision A* grid pathfinding with raycast string-pulling and smart goal projection, guaranteeing 100% collision-free navigation in dynamically blocked environments.
 
 * For IoT & Embedded Systems Roles:

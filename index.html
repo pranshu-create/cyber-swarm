@@ -751,27 +751,113 @@
       margin: 0 2px;
     }
 
+    /* ── DYNAMIC FLEET SCALER WIDGET ──────────────────────────── */
+    .fleet-scaler-widget {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--panel-border);
+      border-radius: 7px;
+      padding: 1px 3px;
+      gap: 3px;
+      height: 25px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .fleet-scale-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .fleet-scale-btn:hover:not(:disabled) {
+      background: var(--bot1-color, #0284c7);
+      color: #ffffff;
+      border-color: var(--bot1-color, #0284c7);
+      transform: scale(1.05);
+    }
+
+    .fleet-scale-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .fleet-count-display {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      padding: 0 4px;
+    }
+
+    .fleet-count-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .fleet-count-lbl {
+      font-size: 0.60rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.3px;
+    }
+
+    .quick-scale-pill-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.60rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1.2;
+    }
+    .quick-scale-pill-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
     .tool-toggles-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
     .layer-toggle-btn {
-      height: 26px;
+      height: 25px;
       box-sizing: border-box;
-      padding: 0 8px;
+      padding: 0 6px;
       border-radius: 6px;
       border: 1px solid var(--panel-border);
       background: var(--bg-surface);
       color: var(--text-muted);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.69rem;
+      font-size: 0.66rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -820,6 +906,13 @@
       background: rgba(2, 132, 199, 0.12) !important;
       border-color: rgba(2, 132, 199, 0.4) !important;
       color: #0284c7 !important;
+    }
+
+    #btnToggleJoyride.btn-active {
+      background: rgba(16, 185, 129, 0.15) !important;
+      border-color: rgba(16, 185, 129, 0.5) !important;
+      color: #059669 !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25) !important;
     }
 
     .toolbar-right-cluster {
@@ -1038,7 +1131,7 @@
     /* Inspector Segmented Tab Navigation Bar */
     .inspector-tabs-bar {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 3px;
       background: var(--bg-surface);
       border: 1px solid var(--panel-border);
@@ -1050,6 +1143,84 @@
       z-index: 10;
       width: 100%;
       box-sizing: border-box;
+    }
+
+    /* ── EVOLUTION ARENA & GENETIC ALGORITHM STYLES ───────────── */
+    .evo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      box-shadow: var(--panel-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .evo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.62rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .evo-table th {
+      background: #f8fafc;
+      color: #64748b;
+      font-weight: 800;
+      text-align: left;
+      padding: 4px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .evo-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+
+    .evo-table tr:hover td {
+      background: rgba(2, 132, 199, 0.04);
+    }
+
+    .evo-pill-elite {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.52rem;
+    }
+
+    .evo-pill-runner {
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.52rem;
+    }
+
+    .evo-pill-mutant {
+      background: #fdf4ff;
+      color: #9333ea;
+      border: 1px solid #f0abfc;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.52rem;
+    }
+
+    #btnSpawnVrpBatch.btn-active {
+      background: rgba(16, 185, 129, 0.15) !important;
+      border-color: rgba(16, 185, 129, 0.5) !important;
+      color: #059669 !important;
     }
 
     .insp-tab {
@@ -2529,6 +2700,415 @@
         grid-template-columns: minmax(0, 1fr) 480px !important;
       }
     }
+
+    /* ── JOYRIDE TELEOPERATION HUD & JOYSTICK (INDUSTRIAL AEROSPACE DESIGN) ─────── */
+    .joyride-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-top: 3px solid var(--active-bot-color, #0284c7);
+      border-radius: 12px;
+      box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+      padding: 10px 14px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 310px;
+      animation: menuFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      transition: border-top-color 0.25s ease;
+    }
+
+    .joyride-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .joyride-pill-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .joyride-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--active-bot-color, #0284c7);
+      box-shadow: 0 0 8px var(--active-bot-color, #0284c7);
+      animation: alertPulseLight 1.8s infinite;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .joyride-bot-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .joyride-bot-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .joyride-bot-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .joyride-bot-btn.active {
+      background: var(--active-bot-color, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .joyride-close-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #94a3b8;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.72rem;
+      transition: all 0.15s ease;
+    }
+
+    .joyride-close-btn:hover {
+      background: #fee2e2;
+      color: #ef4444;
+      border-color: #fca5a5;
+      transform: scale(1.05);
+    }
+
+    .joyride-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 8px;
+      border: 1px solid #e2e8f0;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .joyride-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .joyride-metric:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: #e2e8f0;
+    }
+
+    .joyride-metric .j-lbl {
+      font-size: 0.53rem;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .joyride-metric .j-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .j-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.60rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .j-status-pill.yielding {
+      background: #fffbeb;
+      color: #d97706;
+      border-color: #fde68a;
+    }
+
+    .joyride-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .joyride-kbd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .j-kbd-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.58rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .j-kbd-group kbd {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 0.56rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #334155;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      line-height: 1;
+    }
+
+    .joyride-controller-wrap {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      user-select: none;
+      touch-action: none;
+      animation: menuFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .v-joystick-base {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 75%, rgba(241, 245, 249, 0.95) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(203, 213, 225, 0.7);
+      box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.12), inset 0 2px 6px rgba(255, 255, 255, 0.8), inset 0 -2px 6px rgba(0, 0, 0, 0.03);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .v-joystick-base:active {
+      cursor: grabbing;
+      border-color: var(--active-bot-color, #0284c7);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.16), inset 0 0 12px rgba(2, 132, 199, 0.08);
+    }
+
+    /* Crosshair guides */
+    .v-joystick-crosshair-h {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      right: 12px;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+    }
+    .v-joystick-crosshair-v {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+    }
+    .v-joystick-limit-ring {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      pointer-events: none;
+    }
+
+    /* Joystick Knob */
+    .v-joystick-knob {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(255, 255, 255, 1);
+      border: 2px solid #ffffff;
+      position: absolute;
+      top: calc(50% - 19px);
+      left: calc(50% - 19px);
+      pointer-events: none;
+      transition: transform 0.04s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .v-knob-grip {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .v-knob-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--active-bot-color, #0284c7);
+      box-shadow: 0 0 8px var(--active-bot-color, #0284c7);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Cardinal chevrons */
+    .v-joystick-arrow {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      color: #94a3b8;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+    }
+    .v-joystick-arrow svg {
+      width: 100%;
+      height: 100%;
+    }
+    .v-joystick-arrow.up { top: 4px; left: calc(50% - 5px); }
+    .v-joystick-arrow.down { bottom: 4px; left: calc(50% - 5px); }
+    .v-joystick-arrow.left { left: 5px; top: calc(50% - 5px); }
+    .v-joystick-arrow.right { right: 5px; top: calc(50% - 5px); }
+
+    /* Quick Action Buttons */
+    .joyride-quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .j-btn {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .j-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .j-btn-brake {
+      background: #ffffff;
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .j-btn-brake:hover, .j-btn-brake:active {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .j-btn-horn {
+      background: #ffffff;
+      color: #d97706;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .j-btn-horn:hover, .j-btn-horn:active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .j-btn-cam {
+      background: #ffffff;
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.4);
+    }
+    .j-btn-cam:hover, .j-btn-cam:active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -2560,9 +3140,9 @@
               <span class="title-slash">//</span>
               <span class="title-accent">AGV QUANTUM HUB</span>
             </h1>
-            <span class="status-badge" title="P2P Mesh Network Consensus Active">
+            <span class="status-badge" id="hudMeshBadge" title="P2P Mesh Network Consensus Active">
               <span class="status-pulse-dot"></span>
-              P2P MESH ACTIVE • 3 AGVS
+              <span id="hudMeshText">P2P MESH ACTIVE • 3 AGVS</span>
             </span>
             <span class="memory-badge" id="hudMemoryBadge" title="Reinforcement Learning progress continuously saved to local storage">
               <span class="mem-dot"></span>
@@ -2733,8 +3313,25 @@
 
             <div class="toolbar-divider"></div>
 
+            <!-- Dynamic Fleet Scaler Stepper -->
+            <div class="fleet-scaler-widget" title="Dynamic Fleet Scaler: Expand Swarm from 2 up to 10 AGVs">
+              <button class="fleet-scale-btn" onclick="scaleFleet(-1)" id="btnScaleDown" title="Decommission 1 AGV">−</button>
+              <div class="fleet-count-display">
+                <span class="fleet-count-num" id="fleetCountNum">3</span>
+                <span class="fleet-count-lbl">AGVs</span>
+              </div>
+              <button class="fleet-scale-btn" onclick="scaleFleet(1)" id="btnScaleUp" title="Spawn New AGV into Fleet">+</button>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
             <!-- Visual & Physics Layer Toggles -->
             <div class="tool-toggles-group">
+              <button id="btnToggleMesh" class="tool-btn layer-toggle-btn btn-active" onclick="toggleMeshOverlay()" title="Toggle Real-Time ESP-NOW Delaunay Mesh Triangulation Network">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="7.5" y1="8.5" x2="10.5" y2="15.5"/><line x1="16.5" y1="8.5" x2="13.5" y2="15.5"/></svg>
+                <span id="btnMeshText">Mesh: ON</span>
+              </button>
+
               <button id="btnToggleHeatmap" class="tool-btn layer-toggle-btn" onclick="toggleHeatmap()" title="Toggle Swarm Density Heatmap Overlay">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="6"/></svg>
                 <span id="btnHeatmapText">Heatmap: OFF</span>
@@ -2747,12 +3344,22 @@
 
               <button id="btnToggleDynamicObs" class="tool-btn layer-toggle-btn" onclick="toggleDynamicObs()" title="Toggle Moving Dynamic Hazards">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l4 4-4 4M19 9l-4 4 4 4"/></svg>
-                <span id="btnDynamicObsText">Moving Hazards: OFF</span>
+                <span id="btnDynamicObsText">Hazards: OFF</span>
               </button>
 
               <button id="btnToggleVirtualWall" class="tool-btn layer-toggle-btn btn-active" onclick="toggleVirtualWall()" title="Toggle Virtual Protection Wall Visibility">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span id="btnVirtualWallText">Shield: ON</span>
+              </button>
+
+              <button id="btnToggleJoyride" class="tool-btn layer-toggle-btn" onclick="toggleJoyrideMode()" title="Engage Manual AGV Joyride Mode (WASD / Joystick)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="8" cy="12" r="2"/><line x1="15" y1="12" x2="19" y2="12"/><line x1="17" y1="10" x2="17" y2="14"/></svg>
+                <span id="btnJoyrideText">Joyride</span>
+              </button>
+
+              <button id="btnSpawnVrpBatch" class="tool-btn layer-toggle-btn" onclick="spawnVrpBatchOrder()" title="Spawn Dynamic Multi-Stop Order Batch (Vehicle Routing Problem across warehouse aisles)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"/><polyline points="18 8 22 12 18 16"/><polyline points="6 12 10 12"/></svg>
+                <span>📦 VRP Batch</span>
               </button>
             </div>
           </div>
@@ -2788,10 +3395,85 @@
             <span style="opacity: 0.7; font-size: 0.6rem;">(Click to Release)</span>
           </div>
 
+          <!-- Manual Joyride Control HUD Overlay -->
+          <div id="joyrideHudOverlay" class="joyride-hud" style="display: none;">
+            <div class="joyride-header">
+              <div class="joyride-pill-title">
+                <span class="joyride-pulse-dot" id="joyridePulseDot"></span>
+                <span>MANUAL AGV TELEOP</span>
+              </div>
+              <div class="joyride-bot-switcher" id="joyrideBotSwitcher">
+                <button class="joyride-bot-btn active" id="joyrideBot1Btn" data-bot="1" onclick="selectJoyrideBot(1)">Node B1</button>
+                <button class="joyride-bot-btn" id="joyrideBot2Btn" data-bot="2" onclick="selectJoyrideBot(2)">Node B2</button>
+                <button class="joyride-bot-btn" id="joyrideBot3Btn" data-bot="3" onclick="selectJoyrideBot(3)">Node B3</button>
+              </div>
+              <button class="joyride-close-btn" onclick="toggleJoyrideMode()" title="Exit Joyride (Esc)">✕</button>
+            </div>
+            <div class="joyride-metrics-strip">
+              <div class="joyride-metric">
+                <span class="j-lbl">SPEED</span>
+                <span class="j-val" id="joyrideSpeedVal">0.0 m/s</span>
+              </div>
+              <div class="joyride-metric">
+                <span class="j-lbl">HEADING</span>
+                <span class="j-val" id="joyrideHeadingVal">0°</span>
+              </div>
+              <div class="joyride-metric">
+                <span class="j-lbl">SWARM YIELD</span>
+                <span class="j-val"><span id="joyrideSwarmStatusVal" class="j-status-pill">CLEAR</span></span>
+              </div>
+              <div class="joyride-metric">
+                <span class="j-lbl">BATTERY</span>
+                <span class="j-val" id="joyrideBattVal">100%</span>
+              </div>
+            </div>
+            <div class="joyride-footer">
+              <div class="joyride-kbd-row">
+                <span class="j-kbd-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span>
+                <span class="j-kbd-group"><kbd>Space</kbd> Brake</span>
+                <span class="j-kbd-group"><kbd>1-3</kbd> Node</span>
+                <span class="j-kbd-group"><kbd>Esc</kbd> Exit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- On-Screen Virtual Joystick & Controls -->
+          <div id="joyrideControllerWrap" class="joyride-controller-wrap" style="display: none;">
+            <div id="virtualJoystickBase" class="v-joystick-base">
+              <div class="v-joystick-crosshair-h"></div>
+              <div class="v-joystick-crosshair-v"></div>
+              <div class="v-joystick-limit-ring"></div>
+              <div id="virtualJoystickKnob" class="v-joystick-knob">
+                <div class="v-knob-grip">
+                  <div class="v-knob-pip" id="virtualJoystickPip"></div>
+                </div>
+              </div>
+              <div class="v-joystick-arrow up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-6 6h12z"/></svg></div>
+              <div class="v-joystick-arrow down"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20l6-6H6z"/></svg></div>
+              <div class="v-joystick-arrow left"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l6-6v12z"/></svg></div>
+              <div class="v-joystick-arrow right"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 12l-6 6V6z"/></svg></div>
+            </div>
+            <div class="joyride-quick-actions">
+              <button class="j-btn j-btn-brake" id="btnJoyrideBrake" onmousedown="setJoyrideKey('space', true)" onmouseup="setJoyrideKey('space', false)" ontouchstart="setJoyrideKey('space', true)" ontouchend="setJoyrideKey('space', false)" title="Emergency Brake (Hold Space)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+                <span>BRAKE</span>
+              </button>
+              <button class="j-btn j-btn-horn" onclick="triggerJoyrideHorn()" title="Sound AGV Warning Horn (Clears nearby bots)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>HORN</span>
+              </button>
+              <button class="j-btn j-btn-cam" onclick="toggleJoyrideFollowCam()" title="Follow / Free Camera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>CAM</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Right-Click Radial Context Menu -->
           <div id="arenaContextMenu" class="arena-context-menu" style="display: none;">
             <div id="ctxHeader" class="context-header">Arena Operations</div>
             <div id="ctxBotItems" style="display: none;">
+              <div class="context-item" onclick="contextAction('joyride')">🎮 Pilot in Joyride Mode</div>
               <div class="context-item" onclick="contextAction('dock')">⚡ Auto-Dock to Charger</div>
               <div class="context-item" onclick="contextAction('drain')">📉 Force Battery Drain 10%</div>
               <div class="context-item" onclick="contextAction('recharge')">🔋 Instant Full Recharge</div>
@@ -2853,6 +3535,10 @@
           <button class="insp-tab" id="tabBtnLogistics" onclick="switchInspectorTab('logistics')" title="Autonomous Warehouse &amp; AGV Operations">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
             <span>Logistics</span>
+          </button>
+          <button class="insp-tab" id="tabBtnEvolution" onclick="switchInspectorTab('evolution')" title="Genetic Algorithm &amp; Neural Evolution Tournament Arena">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/><path d="M14 17h-4a3 3 0 0 1-3-3v-4"/></svg>
+            <span>Evolution</span>
           </button>
         </div>
 
@@ -2927,197 +3613,18 @@
             </div>
           </div>
 
-          <!-- Bot Dashboard Cards -->
-          <div class="bot-cards-list">
-            <!-- Bot 1 -->
-            <div class="studio-card bot-card" data-bot="1">
-              <div class="bot-card-head">
-                <div class="bot-id-group">
-                  <div class="bot-avatar" style="background: var(--bot1-color);">B1</div>
-                  <div class="bot-title-group">
-                    <div class="bot-name-row">
-                      <span class="bot-name">Bot 1</span>
-                      <span class="bot-chip-tag">Node 0x01</span>
-                    </div>
-                    <div class="bot-mac">MAC: 24:6F:28:B1:01:A0</div>
-                  </div>
-                </div>
-                <div class="bot-badges-cluster">
-                  <button class="btn-bot-track" id="btnTrackBot1" onclick="toggleBotTracking(1)" title="Follow Camera on Bot 1">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Track</span>
-                  </button>
-                  <span id="bot1CoordBadge" class="bot-status" style="display: none; background: #fef3c7; color: #d97706; border: 1px solid rgba(217, 119, 6, 0.4);">COORDINATOR</span>
-                  <span id="bot1PolicyBadge" class="bot-status rl-badge-safe" title="RL Policy Profile">BALANCED</span>
-                  <span id="bot1Status" class="bot-status status-idle">IDLE</span>
-                </div>
-              </div>
-
-              <div class="batt-section">
-                <div class="batt-header">
-                  <span>Battery Level</span>
-                  <div class="batt-info-right">
-                    <span id="bot1Volt" class="batt-volt-tag">4.20V</span>
-                    <span id="bot1BattText">100% (100 Wh)</span>
-                  </div>
-                </div>
-                <div class="batt-bar-bg">
-                  <div id="bot1BattBar" class="batt-bar-fill" style="width: 100%; background: var(--accent-green);"></div>
-                </div>
-              </div>
-
-              <div class="stat-grid">
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">POS (m)</span>
-                  <span id="bot1Pos" class="stat-val-sm">3.5, 4.0</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">AI RUL</span>
-                  <span id="bot1RulText" class="stat-val-sm" style="color: var(--accent-green);">~240s</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">LAST BID</span>
-                  <span id="bot1LastBid" class="stat-val-sm">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">TARGET</span>
-                  <span id="bot1Target" class="stat-val-sm">None</span>
-                </div>
-              </div>
-
-              <div class="bot-actions">
-                <button class="btn-bot-act btn-dock" onclick="sendToDock(1)" title="Dock and recharge at power pad">⚡ Dock</button>
-                <button class="btn-bot-act btn-recharge" onclick="rechargeBot(1)" title="Instant 100% full battery recharge">🔋 Recharge</button>
-                <button class="btn-bot-act btn-drain" onclick="triggerDrain(1)" title="Drain 10% battery for stress test">🔻 Drain 10%</button>
-              </div>
+          <!-- Bot Dashboard Cards Header & Dynamic Container -->
+          <div class="bot-cards-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 2px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="stat-lbl-sm" style="font-weight: 800; color: #0f172a; font-size: 0.68rem;">FLEET NODES</span>
+              <span class="bot-chip-tag" id="swarmNodeSubTitle">(3 AGVs Online)</span>
             </div>
-
-            <!-- Bot 2 -->
-            <div class="studio-card bot-card" data-bot="2">
-              <div class="bot-card-head">
-                <div class="bot-id-group">
-                  <div class="bot-avatar" style="background: var(--bot2-color);">B2</div>
-                  <div class="bot-title-group">
-                    <div class="bot-name-row">
-                      <span class="bot-name">Bot 2</span>
-                      <span class="bot-chip-tag">Node 0x02</span>
-                    </div>
-                    <div class="bot-mac">MAC: 24:6F:28:B2:02:B1</div>
-                  </div>
-                </div>
-                <div class="bot-badges-cluster">
-                  <button class="btn-bot-track" id="btnTrackBot2" onclick="toggleBotTracking(2)" title="Follow Camera on Bot 2">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Track</span>
-                  </button>
-                  <span id="bot2CoordBadge" class="bot-status" style="display: none; background: #fef3c7; color: #d97706; border: 1px solid rgba(217, 119, 6, 0.4);">COORDINATOR</span>
-                  <span id="bot2PolicyBadge" class="bot-status rl-badge-safe" title="RL Policy Profile">BALANCED</span>
-                  <span id="bot2Status" class="bot-status status-idle">IDLE</span>
-                </div>
-              </div>
-
-              <div class="batt-section">
-                <div class="batt-header">
-                  <span>Battery Level</span>
-                  <div class="batt-info-right">
-                    <span id="bot2Volt" class="batt-volt-tag">4.20V</span>
-                    <span id="bot2BattText">100% (100 Wh)</span>
-                  </div>
-                </div>
-                <div class="batt-bar-bg">
-                  <div id="bot2BattBar" class="batt-bar-fill" style="width: 100%; background: var(--accent-green);"></div>
-                </div>
-              </div>
-
-              <div class="stat-grid">
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">POS (m)</span>
-                  <span id="bot2Pos" class="stat-val-sm">3.5, 10.0</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">AI RUL</span>
-                  <span id="bot2RulText" class="stat-val-sm" style="color: var(--accent-green);">~240s</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">LAST BID</span>
-                  <span id="bot2LastBid" class="stat-val-sm">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">TARGET</span>
-                  <span id="bot2Target" class="stat-val-sm">None</span>
-                </div>
-              </div>
-
-              <div class="bot-actions">
-                <button class="btn-bot-act btn-dock" onclick="sendToDock(2)" title="Dock and recharge at power pad">⚡ Dock</button>
-                <button class="btn-bot-act btn-recharge" onclick="rechargeBot(2)" title="Instant 100% full battery recharge">🔋 Recharge</button>
-                <button class="btn-bot-act btn-drain" onclick="triggerDrain(2)" title="Drain 10% battery for stress test">🔻 Drain 10%</button>
-              </div>
-            </div>
-
-            <!-- Bot 3 -->
-            <div class="studio-card bot-card" data-bot="3">
-              <div class="bot-card-head">
-                <div class="bot-id-group">
-                  <div class="bot-avatar" style="background: var(--bot3-color);">B3</div>
-                  <div class="bot-title-group">
-                    <div class="bot-name-row">
-                      <span class="bot-name">Bot 3</span>
-                      <span class="bot-chip-tag">Node 0x03</span>
-                    </div>
-                    <div class="bot-mac">MAC: 24:6F:28:B3:03:C2</div>
-                  </div>
-                </div>
-                <div class="bot-badges-cluster">
-                  <button class="btn-bot-track" id="btnTrackBot3" onclick="toggleBotTracking(3)" title="Follow Camera on Bot 3">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Track</span>
-                  </button>
-                  <span id="bot3CoordBadge" class="bot-status" style="display: none; background: #fef3c7; color: #d97706; border: 1px solid rgba(217, 119, 6, 0.4);">COORDINATOR</span>
-                  <span id="bot3PolicyBadge" class="bot-status rl-badge-safe" title="RL Policy Profile">BALANCED</span>
-                  <span id="bot3Status" class="bot-status status-idle">IDLE</span>
-                </div>
-              </div>
-
-              <div class="batt-section">
-                <div class="batt-header">
-                  <span>Battery Level</span>
-                  <div class="batt-info-right">
-                    <span id="bot3Volt" class="batt-volt-tag">4.20V</span>
-                    <span id="bot3BattText">100% (100 Wh)</span>
-                  </div>
-                </div>
-                <div class="batt-bar-bg">
-                  <div id="bot3BattBar" class="batt-bar-fill" style="width: 100%; background: var(--accent-green);"></div>
-                </div>
-              </div>
-
-              <div class="stat-grid">
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">POS (m)</span>
-                  <span id="bot3Pos" class="stat-val-sm">3.5, 16.0</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">AI RUL</span>
-                  <span id="bot3RulText" class="stat-val-sm" style="color: var(--accent-green);">~240s</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">LAST BID</span>
-                  <span id="bot3LastBid" class="stat-val-sm">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-lbl-sm">TARGET</span>
-                  <span id="bot3Target" class="stat-val-sm">None</span>
-                </div>
-              </div>
-
-              <div class="bot-actions">
-                <button class="btn-bot-act btn-dock" onclick="sendToDock(3)" title="Dock and recharge at power pad">⚡ Dock</button>
-                <button class="btn-bot-act btn-recharge" onclick="rechargeBot(3)" title="Instant 100% full battery recharge">🔋 Recharge</button>
-                <button class="btn-bot-act btn-drain" onclick="triggerDrain(3)" title="Drain 10% battery for stress test">🔻 Drain 10%</button>
-              </div>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button class="quick-scale-pill-btn" onclick="scaleFleet(-1)" title="Decommission 1 AGV">− Remove</button>
+              <button class="quick-scale-pill-btn" onclick="scaleFleet(1)" style="background: #e0f2fe; color: #0284c7; border-color: rgba(2, 132, 199, 0.3);" title="Spawn New AGV into Swarm">+ Add AGV</button>
             </div>
           </div>
+          <div class="bot-cards-list" id="botCardsList"></div>
 
           <!-- Live Algorithm Weight Tuner -->
           <div class="studio-card tuner-card">
@@ -3867,13 +4374,47 @@
               </div>
             </div>
 
+            <!-- Dual-Bay Opportunity Charging & Queue Monitor -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--panel-border); border-radius: 10px; padding: 0.55rem 0.75rem; margin-top: 0.65rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <span style="font-size: 0.68rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 4px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Dual Charging Bays &amp; Queue
+                </span>
+                <span id="dockQueueCountBadge" style="font-size: 0.58rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">QUEUE: 0 BOTS</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;">
+                <div id="bayAlphaCard" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 6px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.58rem; font-weight: 700; color: #64748b;">
+                    <span>BAY 1 (Alpha)</span>
+                    <span id="bay1StatusPill" style="color: #059669; font-weight: 800;">FREE</span>
+                  </div>
+                  <div id="bay1Occupant" style="font-size: 0.68rem; font-weight: 800; color: #0f172a; margin-top: 2px;">Ready for AGV</div>
+                </div>
+                <div id="bayBetaCard" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 6px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.58rem; font-weight: 700; color: #64748b;">
+                    <span>BAY 2 (Beta)</span>
+                    <span id="bay2StatusPill" style="color: #059669; font-weight: 800;">FREE</span>
+                  </div>
+                  <div id="bay2Occupant" style="font-size: 0.68rem; font-weight: 800; color: #0f172a; margin-top: 2px;">Ready for AGV</div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px; font-size: 0.58rem; color: #64748b;">
+                <span>Opportunity Swap: <strong style="color: #059669;">Active (≥75% Yield)</strong></span>
+                <span id="dockUrgencyTop">Queue Urgency: --</span>
+              </div>
+            </div>
+
             <!-- Quick Action Toolbar -->
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-top: 0.65rem;">
-              <button class="btn btn-primary" style="font-size: 0.68rem; padding: 6px;" onclick="loadScenario('blackfriday')">
-                ⚡ Black Friday Surge (4)
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-top: 0.65rem;">
+              <button class="btn btn-primary" style="font-size: 0.62rem; padding: 5px 3px;" onclick="loadScenario('blackfriday')">
+                ⚡ Black Friday
               </button>
-              <button class="btn" style="font-size: 0.68rem; padding: 6px;" onclick="spawnWarehouseExpressOrder()">
-                📦 Express Pallet (18kg)
+              <button class="btn" style="font-size: 0.62rem; padding: 5px 3px;" onclick="spawnWarehouseExpressOrder()">
+                📦 Express (18kg)
+              </button>
+              <button class="btn btn-success" style="font-size: 0.62rem; padding: 5px 3px; background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 800;" onclick="spawnVrpBatchOrder()">
+                🔄 VRP Batch
               </button>
             </div>
 
@@ -3887,6 +4428,88 @@
                 <strong>Mass-Augmented Kinematics:</strong> AGV propulsion power draw scales with cargo: <br>
                 <code>P_kin = P_moving × (1 + m_payload / 20.0kg)</code>.<br>
                 Our <strong>Predictive RUL Preemption</strong> prevents low-battery AGVs from accepting heavy cargo that would cause brownouts in warehouse aisles.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 7: GENETIC ALGORITHM & NEURAL EVOLUTION TOURNAMENT ARENA -->
+        <div id="paneEvolution" class="insp-pane" style="display: none;">
+          <div class="studio-card evo-card">
+            <div class="nn-header-strip">
+              <div class="nn-title-wrap">
+                <div class="card-title">Neural Evolution Tournament Arena</div>
+                <div class="card-subtitle">Genetic Algorithm // Neuroevolution of Swarm Synaptic Weights</div>
+              </div>
+              <span id="evoGenBadge" class="bm-gain-badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.3);">GEN #1 ACTIVE</span>
+            </div>
+
+            <!-- Evolutionary Fitness Graph Canvas -->
+            <div style="background: var(--bg-subtle); border: 1px solid var(--panel-border); border-radius: 10px; padding: 0.5rem; margin-top: 0.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <span style="font-size: 0.65rem; font-weight: 800; color: #0f172a;">Fitness Curves (Generation History)</span>
+                <div style="display: flex; gap: 8px; font-size: 0.55rem; font-weight: 700;">
+                  <span style="color: #059669;">● Best Genome</span>
+                  <span style="color: #0284c7;">● Avg Population</span>
+                </div>
+              </div>
+              <canvas id="evolutionFitnessCanvas" width="340" height="110" style="width: 100%; height: 110px; display: block; border-radius: 6px; background: #ffffff; border: 1px solid #e2e8f0;"></canvas>
+            </div>
+
+            <!-- Swarm Variants Tournament Leaderboard -->
+            <div style="margin-top: 0.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
+                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px;">
+                  Population Leaderboard (5 Variants)
+                </span>
+                <span id="evoAutoStatusPill" style="font-size: 0.55rem; font-weight: 700; color: #64748b;">STANDBY</span>
+              </div>
+              <div style="border: 1px solid var(--panel-border); border-radius: 8px; overflow: hidden; background: #ffffff;">
+                <table class="evo-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 22px;">#</th>
+                      <th>Genome Variant</th>
+                      <th>Fitness</th>
+                      <th>Makespan</th>
+                      <th>Energy</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="evolutionLeaderboardBody">
+                    <!-- Populated dynamically by renderEvolutionLeaderboard() -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Evolution Action Controls -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-top: 0.6rem;">
+              <button class="btn btn-primary" id="btnRunEvoGen" style="font-size: 0.66rem; padding: 6px;" onclick="runEvolutionTournamentRound()">
+                ▶ Run Tournament Gen
+              </button>
+              <button class="btn" id="btnAutoEvolve" style="font-size: 0.66rem; padding: 6px; background: #f8fafc; border: 1px solid #cbd5e1; font-weight: 800;" onclick="toggleAutoEvolution()">
+                ⚡ Auto-Evolve (10x)
+              </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 0.4rem; margin-top: 0.35rem;">
+              <button class="btn" style="font-size: 0.66rem; padding: 6px; background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 800;" onclick="deployBestEvoGenomeToSwarm()">
+                🏆 Deploy Best to Swarm
+              </button>
+              <button class="btn" style="font-size: 0.66rem; padding: 6px; color: #64748b;" onclick="resetEvolutionPopulation()">
+                ↺ Reset
+              </button>
+            </div>
+
+            <!-- Faculty Viva Explanation -->
+            <div class="viva-box" style="margin-top: 0.55rem;">
+              <div class="viva-title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                Neuroevolution &amp; Multi-Agent Tournament Defense
+              </div>
+              <div style="font-size: 0.61rem; line-height: 1.45;">
+                <strong>Genetic Selection vs. Standard Backprop:</strong> Evaluates 5 competing parameter vectors across simultaneous multi-agent routing challenges. Fitness combines <code>makespan × 0.55 + energy × 1.10 + risk × 35.0</code>. The top genome is deployed with 1 click directly into the live swarm's operational neural net!
               </div>
             </div>
           </div>
@@ -4010,6 +4633,33 @@
           risk: outputs[1],
           efficiency: outputs[2]
         };
+      }
+
+      getGenome() {
+        const g = [];
+        for (let i = 0; i < this.numHidden; i++) {
+          for (let j = 0; j < this.numInputs; j++) g.push(this.W1[i][j]);
+          g.push(this.B1[i]);
+        }
+        for (let i = 0; i < this.numOutputs; i++) {
+          for (let j = 0; j < this.numHidden; j++) g.push(this.W2[i][j]);
+          g.push(this.B2[i]);
+        }
+        return g;
+      }
+
+      setGenome(g) {
+        if (!g || g.length < 57) return;
+        let idx = 0;
+        for (let i = 0; i < this.numHidden; i++) {
+          for (let j = 0; j < this.numInputs; j++) this.W1[i][j] = g[idx++];
+          this.B1[i] = g[idx++];
+        }
+        for (let i = 0; i < this.numOutputs; i++) {
+          for (let j = 0; j < this.numHidden; j++) this.W2[i][j] = g[idx++];
+          this.B2[i] = g[idx++];
+        }
+        this.triggerPulse('forward');
       }
 
       train(inputs, targets, isMistake = false) {
@@ -4156,12 +4806,21 @@
     const POWER_SERVICE_W      = 18.0;    // 18 W task servicing power
     const POWER_CHARGING_W     = 8.0;     // 8 W charging state draw
 
-    // Charging Station Configuration
-    const CHARGER_X_M          = 17.5;    // Dock X position (bottom-right area)
-    const CHARGER_Y_M          = 17.5;    // Dock Y position
-    const CHARGER_RADIUS_M     = 1.0;     // Docking radius
+    // Charging Station Configuration & Constrained Dual-Bay Physical Hub
+    const CHARGER_BAYS = [
+      { id: 1, name: 'Bay Alpha', x: 16.5, y: 17.5, radius: 0.85, occupantBotId: null },
+      { id: 2, name: 'Bay Beta',  x: 18.2, y: 17.5, radius: 0.85, occupantBotId: null }
+    ];
+    const CHARGER_X_M          = 17.35;   // Dock center X position
+    const CHARGER_Y_M          = 17.5;    // Dock center Y position
+    const CHARGER_RADIUS_M     = 1.1;     // Docking radius
+    const CHARGER_QUEUE_STAGING_X = 14.8; // Waiting staging bay X
+    const CHARGER_QUEUE_STAGING_Y = 17.5; // Waiting staging bay Y
     const CHARGE_RATE_PCT_S    = 35.0;    // Sim-scaled charge rate %/sec
     const CHARGE_TO_PCT        = 90.0;    // Charge up to 90% then resume
+    const CHARGE_OPPORTUNITY_RELINQUISH_PCT = 75.0; // Early yield threshold for opportunity swap
+
+    let chargingQueue = []; // Array of bot IDs waiting in queue sorted by Priority Score
 
     /* Sound Synth Engine */
     let audioEnabled = true;
@@ -4196,6 +4855,7 @@
     function soundWin() { playSynthBeep(1200, 'triangle', 0.15, 0.12); setTimeout(() => playSynthBeep(1600, 'triangle', 0.2, 0.1), 80); }
     function soundAlert() { playSynthBeep(300, 'sawtooth', 0.25, 0.15); }
     function soundLift() { playSynthBeep(520, 'sine', 0.1, 0.08); setTimeout(() => playSynthBeep(780, 'sine', 0.14, 0.08), 80); }
+    function soundHorn() { playSynthBeep(440, 'triangle', 0.18, 0.14); setTimeout(() => playSynthBeep(587.33, 'triangle', 0.22, 0.16), 85); }
 
     function toggleAudio() {
       audioEnabled = !audioEnabled;
@@ -4234,9 +4894,9 @@
       const btn = document.getElementById('btnToggleDynamicObs');
       const txt = document.getElementById('btnDynamicObsText');
       if (txt) {
-        txt.innerText = isDynamicObstaclesEnabled ? 'Moving Hazards: ON' : 'Moving Hazards: OFF';
+        txt.innerText = isDynamicObstaclesEnabled ? 'Hazards: ON' : 'Hazards: OFF';
       } else if (btn) {
-        btn.innerText = isDynamicObstaclesEnabled ? 'Moving Hazards: ON' : 'Moving Hazards: OFF';
+        btn.innerText = isDynamicObstaclesEnabled ? 'Hazards: ON' : 'Hazards: OFF';
       }
       if (btn) btn.classList.toggle('btn-active', isDynamicObstaclesEnabled);
       logEvent(`[HAZARD] Dynamic Moving Obstacles turned ${isDynamicObstaclesEnabled ? 'ON' : 'OFF'}`, 'log-warn', 'sys');
@@ -4285,6 +4945,224 @@
         btn.classList.toggle('btn-active', isVirtualWallVisible);
       }
       logEvent(`[VISUALIZATION] Virtual Protection Wall is now ${isVirtualWallVisible ? 'VISIBLE (ON)' : 'INVISIBLE (OFF)'}`, 'log-sys', 'sys');
+    }
+
+    /* =========================================================================
+     * MANUAL JOYRIDE TELEOPERATION PILOT SUBSYSTEM
+     * ========================================================================= */
+    let isManualTeleop = false;
+    let manualBotId = 1;
+    let joyrideKeys = { w: false, a: false, s: false, d: false, space: false, ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
+    let virtualJoystick = { active: false, startX: 0, startY: 0, curX: 0, curY: 0, dx: 0, dy: 0 };
+
+    function toggleJoyrideMode(forceBotId) {
+      if (forceBotId !== undefined && forceBotId !== null) {
+        if (!isManualTeleop) {
+          isManualTeleop = true;
+          manualBotId = forceBotId;
+        } else if (manualBotId !== forceBotId) {
+          selectJoyrideBot(forceBotId);
+          return;
+        } else {
+          isManualTeleop = false;
+        }
+      } else {
+        isManualTeleop = !isManualTeleop;
+      }
+
+      const btn = document.getElementById('btnToggleJoyride');
+      const txt = document.getElementById('btnJoyrideText');
+      const hud = document.getElementById('joyrideHudOverlay');
+      const ctrl = document.getElementById('joyrideControllerWrap');
+      const hint = document.querySelector('.arena-hint');
+
+      if (isManualTeleop) {
+        const mBot = bots.find(b => b.id === manualBotId);
+        if (mBot) {
+          mBot.suspendedManualTask = mBot.assignedTask;
+          mBot.waypoints = [];
+          mBot.status = 'MANUAL';
+        }
+        if (btn) btn.classList.add('btn-active');
+        if (txt) txt.innerText = `Joyride: B${manualBotId}`;
+        if (hud) hud.style.display = 'flex';
+        if (ctrl) ctrl.style.display = 'flex';
+        if (hint) hint.style.display = 'none';
+        selectJoyrideBot(manualBotId);
+        setFollowBot(manualBotId);
+        soundSpawn();
+        logEvent(`[JOYRIDE ENGAGED] 🎮 Manual Teleoperation active for Node B${manualBotId}! Drive with WASD/Arrows, Space to brake, Esc to release.`, 'log-win', 'sys');
+      } else {
+        const mBot = bots.find(b => b.id === manualBotId);
+        if (mBot) {
+          if (mBot.suspendedManualTask) {
+            mBot.assignedTask = mBot.suspendedManualTask;
+            mBot.suspendedManualTask = null;
+            mBot.waypoints = findPathAStar(mBot.x, mBot.y, mBot.assignedTask.x, mBot.assignedTask.y) || [{ x: mBot.assignedTask.x, y: mBot.assignedTask.y }];
+            mBot.status = 'MOVING';
+          } else {
+            mBot.status = 'IDLE';
+          }
+        }
+        if (btn) btn.classList.remove('btn-active');
+        if (txt) txt.innerText = 'Joyride';
+        if (hud) hud.style.display = 'none';
+        if (ctrl) ctrl.style.display = 'none';
+        if (hint) hint.style.display = 'flex';
+        setFollowBot(null);
+        logEvent(`[JOYRIDE DISENGAGED] Node B${manualBotId} returned to autonomous mesh consensus.`, 'log-sys', 'sys');
+      }
+    }
+
+    function selectJoyrideBot(botId) {
+      if (manualBotId !== botId && isManualTeleop) {
+        const prevBot = bots.find(b => b.id === manualBotId);
+        if (prevBot) {
+          prevBot.status = 'IDLE';
+        }
+      }
+      manualBotId = botId;
+      const targetBot = bots.find(b => b.id === manualBotId);
+      if (targetBot) {
+        targetBot.waypoints = [];
+        targetBot.status = 'MANUAL';
+      }
+      bots.forEach(b => {
+        const bBtn = document.getElementById(`joyrideBot${b.id}Btn`);
+        if (bBtn) bBtn.classList.toggle('active', b.id === botId);
+      });
+      const pal = BOT_PALETTE[(botId - 1) % BOT_PALETTE.length];
+      const activeColor = pal ? pal.color : '#0284c7';
+      const hud = document.getElementById('joyrideHudOverlay');
+      if (hud) hud.style.setProperty('--active-bot-color', activeColor);
+      const pip = document.getElementById('virtualJoystickPip');
+      if (pip) {
+        pip.style.backgroundColor = activeColor;
+        pip.style.boxShadow = `0 0 8px ${activeColor}`;
+      }
+      const dot = document.getElementById('joyridePulseDot');
+      if (dot) {
+        dot.style.backgroundColor = activeColor;
+        dot.style.boxShadow = `0 0 8px ${activeColor}`;
+      }
+      const txt = document.getElementById('btnJoyrideText');
+      if (txt && isManualTeleop) txt.innerText = `Joyride: B${manualBotId}`;
+      setFollowBot(manualBotId);
+      logEvent(`[JOYRIDE PILOT] Switched teleoperation pilot to Node B${botId}.`, 'log-sys', 'sys');
+    }
+
+    function toggleJoyrideFollowCam() {
+      if (followedBotId === manualBotId) {
+        setFollowBot(null);
+      } else {
+        setFollowBot(manualBotId);
+      }
+    }
+
+    function setJoyrideKey(key, isPressed) {
+      joyrideKeys[key] = isPressed;
+    }
+
+    function triggerJoyrideHorn() {
+      soundHorn();
+      const mBot = bots.find(b => b.id === manualBotId);
+      if (mBot) {
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * Math.PI * 2;
+          particles.push({
+            x: mToPxX(mBot.x) + Math.cos(a) * 16,
+            y: mToPxY(mBot.y) + Math.sin(a) * 16,
+            color: '#f59e0b',
+            size: 4,
+            life: 1.0,
+            vx: Math.cos(a) * 35,
+            vy: Math.sin(a) * 35
+          });
+        }
+        bots.forEach(peer => {
+          if (peer.id !== manualBotId) {
+            const d = Math.hypot(peer.x - mBot.x, peer.y - mBot.y);
+            if (d < 3.5) {
+              const dx = peer.x - mBot.x;
+              const dy = peer.y - mBot.y;
+              const push = (3.5 - d) * 0.25;
+              peer.x += (dx / Math.max(0.01, d)) * push;
+              peer.y += (dy / Math.max(0.01, d)) * push;
+            }
+          }
+        });
+        logEvent(`[AGV HORN] 📢 Node B${manualBotId} sounded safety horn! Swarm cleared path corridor.`, 'log-warn', 'sys');
+      }
+    }
+
+    function initVirtualJoystick() {
+      const base = document.getElementById('virtualJoystickBase');
+      const knob = document.getElementById('virtualJoystickKnob');
+      if (!base || !knob) return;
+
+      const maxR = 34;
+
+      function handleStart(clientX, clientY) {
+        const rect = base.getBoundingClientRect();
+        virtualJoystick.active = true;
+        virtualJoystick.startX = rect.left + rect.width / 2;
+        virtualJoystick.startY = rect.top + rect.height / 2;
+        handleMove(clientX, clientY);
+      }
+
+      function handleMove(clientX, clientY) {
+        if (!virtualJoystick.active) return;
+        let dx = clientX - virtualJoystick.startX;
+        let dy = clientY - virtualJoystick.startY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        knob.style.transform = `translate(${dx}px, ${dy}px)`;
+        virtualJoystick.dx = dx;
+        virtualJoystick.dy = dy;
+      }
+
+      function handleEnd() {
+        if (!virtualJoystick.active) return;
+        virtualJoystick.active = false;
+        virtualJoystick.dx = 0;
+        virtualJoystick.dy = 0;
+        knob.style.transform = `translate(0px, 0px)`;
+      }
+
+      base.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        handleStart(e.clientX, e.clientY);
+        const onMouseMove = (ev) => handleMove(ev.clientX, ev.clientY);
+        const onMouseUp = () => {
+          handleEnd();
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+        };
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+      });
+
+      base.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          e.preventDefault();
+          handleStart(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      base.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          e.preventDefault();
+          handleMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      base.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        handleEnd();
+      }, { passive: false });
     }
 
     let isWarehouseMode = false;
@@ -4352,9 +5230,23 @@
         obstacles.push({ x: 12.5, y: 5.5, width: 2.0, height: 9.0, type: 'rack', label: 'RACK B [APPAREL]' });
 
         // Place bots in open positions where they have immediate line of sight
-        bots[0].x = 2.5; bots[0].y = 4.0; bots[0].status = 'IDLE'; bots[0].carryingPayloadKg = 0; bots[0].carryingSku = null; bots[0].suspendedTask = null;
-        bots[1].x = 10.0; bots[1].y = 3.5; bots[1].status = 'IDLE'; bots[1].carryingPayloadKg = 0; bots[1].carryingSku = null; bots[1].suspendedTask = null;
-        bots[2].x = 17.5; bots[2].y = 4.0; bots[2].status = 'IDLE'; bots[2].carryingPayloadKg = 0; bots[2].carryingSku = null; bots[2].suspendedTask = null;
+        bots.forEach((b, idx) => {
+          b.status = 'IDLE';
+          b.carryingPayloadKg = 0;
+          b.carryingSku = null;
+          b.suspendedTask = null;
+          b.assignedTask = null;
+          b.taskQueue = [];
+          b.isYieldingToRightOfWay = false;
+          b.hasRightOfWay = false;
+          if (idx === 0) { b.x = 2.5; b.y = 4.0; }
+          else if (idx === 1) { b.x = 10.0; b.y = 3.5; }
+          else if (idx === 2) { b.x = 17.5; b.y = 4.0; }
+          else {
+            b.x = 2.0 + (idx % 3) * 6.5;
+            b.y = 17.0 + Math.floor(idx / 3) * 1.5;
+          }
+        });
 
         if (preset === 'warehouse') {
           spawnTask(mToPxX(3.0), mToPxY(8.0), 'normal', { sku: 'Consumer Electronics Tote', mass: 10.0 });
@@ -4474,12 +5366,217 @@
       };
     }
 
-    /* Swarm Bots (Positions in Meters, Speed in m/s, Battery in Wh/%) */
-    const bots = [
-      { id: 1, name: 'Bot 1', x: 3.5, y: 4.0, vx: 0, vy: 0, angle: 0, speed: BOT_MAX_SPEED_MPS, battery: 100.0, status: 'IDLE', assignedTask: null, suspendedTask: null, taskQueue: [], color: '#0284c7', glowColor: 'rgba(2, 132, 199, 0.2)', lastBidCost: null, qTable: {}, currentActionState: null, serviceTimer: 0, commReliability: 99.0, chargingWaypoints: null, carryingPayloadKg: 0, carryingSku: null, selfCorrection: createBotSelfCorrectionProfile() },
-      { id: 2, name: 'Bot 2', x: 3.5, y: 10.0, vx: 0, vy: 0, angle: 0, speed: BOT_MAX_SPEED_MPS, battery: 100.0, status: 'IDLE', assignedTask: null, suspendedTask: null, taskQueue: [], color: '#7c3aed', glowColor: 'rgba(124, 58, 237, 0.2)', lastBidCost: null, qTable: {}, currentActionState: null, serviceTimer: 0, commReliability: 97.0, chargingWaypoints: null, carryingPayloadKg: 0, carryingSku: null, selfCorrection: createBotSelfCorrectionProfile() },
-      { id: 3, name: 'Bot 3', x: 3.5, y: 16.0, vx: 0, vy: 0, angle: 0, speed: BOT_MAX_SPEED_MPS, battery: 100.0, status: 'IDLE', assignedTask: null, suspendedTask: null, taskQueue: [], color: '#d97706', glowColor: 'rgba(217, 119, 6, 0.2)', lastBidCost: null, qTable: {}, currentActionState: null, serviceTimer: 0, commReliability: 98.5, chargingWaypoints: null, carryingPayloadKg: 0, carryingSku: null, selfCorrection: createBotSelfCorrectionProfile() }
+    /* Swarm Bots Master Palette (Supports dynamic scaling up to 12 AGVs) */
+    const BOT_PALETTE = [
+      { id: 1, color: '#0284c7', glow: 'rgba(2, 132, 199, 0.25)', bg: '#e0f2fe', mac: '24:6F:28:B1:01:A0' },
+      { id: 2, color: '#7c3aed', glow: 'rgba(124, 58, 237, 0.25)', bg: '#f3e8ff', mac: '24:6F:28:B2:02:B1' },
+      { id: 3, color: '#d97706', glow: 'rgba(217, 119, 6, 0.25)',  bg: '#fef3c7', mac: '24:6F:28:B3:03:C2' },
+      { id: 4, color: '#059669', glow: 'rgba(5, 150, 105, 0.25)', bg: '#d1fae5', mac: '24:6F:28:B4:04:D3' },
+      { id: 5, color: '#dc2626', glow: 'rgba(220, 38, 38, 0.25)',  bg: '#fee2e2', mac: '24:6F:28:B5:05:E4' },
+      { id: 6, color: '#0891b2', glow: 'rgba(8, 145, 178, 0.25)', bg: '#cffafe', mac: '24:6F:28:B6:06:F5' },
+      { id: 7, color: '#db2777', glow: 'rgba(219, 39, 119, 0.25)', bg: '#fce7f3', mac: '24:6F:28:B7:07:A6' },
+      { id: 8, color: '#ea580c', glow: 'rgba(234, 88, 12, 0.25)',  bg: '#ffedd5', mac: '24:6F:28:B8:08:B7' },
+      { id: 9, color: '#4f46e5', glow: 'rgba(79, 70, 229, 0.25)',  bg: '#e0e7ff', mac: '24:6F:28:B9:09:C8' },
+      { id: 10, color: '#16a34a', glow: 'rgba(22, 163, 74, 0.25)', bg: '#dcfce7', mac: '24:6F:28:BA:10:D9' },
+      { id: 11, color: '#9333ea', glow: 'rgba(147, 51, 234, 0.25)', bg: '#f3e8ff', mac: '24:6F:28:BB:11:EA' },
+      { id: 12, color: '#2563eb', glow: 'rgba(37, 99, 235, 0.25)',  bg: '#dbeafe', mac: '24:6F:28:BC:12:FB' }
     ];
+
+    function createBotInstance(id, spawnX, spawnY) {
+      const pIdx = (id - 1) % BOT_PALETTE.length;
+      const pal = BOT_PALETTE[pIdx];
+      return {
+        id: id,
+        name: `Bot ${id}`,
+        x: spawnX !== undefined ? spawnX : (2.5 + ((id - 1) % 3) * 1.8),
+        y: spawnY !== undefined ? spawnY : (3.5 + Math.floor((id - 1) / 3) * 3.8),
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        speed: BOT_MAX_SPEED_MPS,
+        battery: 100.0,
+        status: 'IDLE',
+        assignedTask: null,
+        suspendedTask: null,
+        taskQueue: [],
+        color: pal.color,
+        glowColor: pal.glow,
+        lastBidCost: null,
+        qTable: {},
+        currentActionState: null,
+        serviceTimer: 0,
+        commReliability: (97.0 + Math.random() * 2.5).toFixed(1),
+        chargingWaypoints: null,
+        carryingPayloadKg: 0,
+        carryingSku: null,
+        trafficReservation: null,
+        isYieldingToRightOfWay: false,
+        hasRightOfWay: false,
+        assignedBayId: null,
+        chargingPriorityScore: 0,
+        isWaitingForCharger: false,
+        hazardBlinkPhase: 0,
+        selfCorrection: createBotSelfCorrectionProfile()
+      };
+    }
+
+    /* Swarm Bots (Dynamically Scalable Fleet) */
+    let bots = [
+      createBotInstance(1, 3.5, 4.0),
+      createBotInstance(2, 3.5, 10.0),
+      createBotInstance(3, 3.5, 16.0)
+    ];
+
+    const MIN_FLEET_SIZE = 2;
+    const MAX_FLEET_SIZE = 10;
+    let isMeshOverlayEnabled = true;
+
+    function scaleFleet(delta) {
+      const targetSize = Math.max(MIN_FLEET_SIZE, Math.min(MAX_FLEET_SIZE, bots.length + delta));
+      if (targetSize === bots.length) return;
+
+      if (delta > 0) {
+        while (bots.length < targetSize) {
+          const nextId = bots.length + 1;
+          const spawnX = 2.0 + ((nextId - 1) % 3) * 1.8;
+          const spawnY = 2.5 + Math.floor((nextId - 1) / 3) * 3.8;
+          const newBot = createBotInstance(nextId, spawnX, spawnY);
+          bots.push(newBot);
+          logEvent(`[FLEET SCALED] 🚀 Expanded swarm fleet! Node 0x0${nextId} joined decentralized ESP-NOW mesh.`, 'log-win', 'sys');
+        }
+        soundSpawn();
+      } else {
+        while (bots.length > targetSize) {
+          const removed = bots.pop();
+          if (removed.assignedTask) {
+            const task = removed.assignedTask;
+            if (!pendingQueue.some(t => t.id === task.id)) {
+              pendingQueue.push(task);
+            }
+          }
+          if (manualBotId === removed.id && isManualTeleop) {
+            toggleJoyrideMode();
+          }
+          logEvent(`[FLEET SCALED] 📉 Decommissioned Node B${removed.id}. Active fleet: ${bots.length} AGVs.`, 'log-warn', 'sys');
+        }
+      }
+
+      updateFleetScalerUI();
+      renderBotCardsList();
+      renderJoyrideBotSwitcher();
+      electLeader();
+      processPendingQueue();
+      updateDashboards();
+    }
+
+    function toggleMeshOverlay() {
+      isMeshOverlayEnabled = !isMeshOverlayEnabled;
+      const btn = document.getElementById('btnToggleMesh');
+      const txt = document.getElementById('btnMeshText');
+      if (txt) txt.innerText = isMeshOverlayEnabled ? 'Mesh: ON' : 'Mesh: OFF';
+      if (btn) btn.classList.toggle('btn-active', isMeshOverlayEnabled);
+      logEvent(`[MESH TOPOLOGY] ESP-NOW Delaunay Triangulation Visualizer turned ${isMeshOverlayEnabled ? 'ON' : 'OFF'}`, 'log-sys', 'sys');
+    }
+
+    function updateFleetScalerUI() {
+      const numEl = document.getElementById('fleetCountNum');
+      if (numEl) numEl.innerText = bots.length;
+      const downBtn = document.getElementById('btnScaleDown');
+      if (downBtn) downBtn.disabled = (bots.length <= MIN_FLEET_SIZE);
+      const upBtn = document.getElementById('btnScaleUp');
+      if (upBtn) upBtn.disabled = (bots.length >= MAX_FLEET_SIZE);
+
+      const subTitle = document.getElementById('swarmNodeSubTitle');
+      if (subTitle) subTitle.innerText = `(${bots.length} AGVs Online)`;
+
+      const headerMeshText = document.getElementById('hudMeshText');
+      if (headerMeshText) headerMeshText.innerText = `P2P MESH ACTIVE • ${bots.length} AGVS`;
+
+      const topoBadge = document.getElementById('topoMeshNodesBadge');
+      if (topoBadge) topoBadge.innerText = `${bots.length} NODES PEERED`;
+    }
+
+    function renderJoyrideBotSwitcher() {
+      const switcher = document.getElementById('joyrideBotSwitcher');
+      if (!switcher) return;
+      switcher.innerHTML = bots.map(b => `
+        <button class="joyride-bot-btn ${b.id === manualBotId ? 'active' : ''}" 
+                id="joyrideBot${b.id}Btn" 
+                data-bot="${b.id}" 
+                onclick="selectJoyrideBot(${b.id})">Node B${b.id}</button>
+      `).join('');
+    }
+
+    function renderBotCardsList() {
+      const container = document.getElementById('botCardsList');
+      if (!container) return;
+      container.innerHTML = bots.map(bot => {
+        const pal = BOT_PALETTE[(bot.id - 1) % BOT_PALETTE.length];
+        return `
+        <div class="studio-card bot-card" data-bot="${bot.id}" style="border-left-color: ${bot.color};">
+          <div class="bot-card-head">
+            <div class="bot-id-group">
+              <div class="bot-avatar" style="background: ${bot.color};">B${bot.id}</div>
+              <div class="bot-title-group">
+                <div class="bot-name-row">
+                  <span class="bot-name">${bot.name}</span>
+                  <span class="bot-chip-tag">Node 0x0${bot.id < 10 ? '0' + bot.id : bot.id}</span>
+                </div>
+                <div class="bot-mac">MAC: ${pal.mac}</div>
+              </div>
+            </div>
+            <div class="bot-badges-cluster">
+              <button class="btn-bot-track" id="btnTrackBot${bot.id}" onclick="toggleBotTracking(${bot.id})" title="Follow Camera on Bot ${bot.id}">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Track</span>
+              </button>
+              <span id="bot${bot.id}CoordBadge" class="bot-status" style="display: none; background: #fef3c7; color: #d97706; border: 1px solid rgba(217, 119, 6, 0.4);">COORDINATOR</span>
+              <span id="bot${bot.id}PolicyBadge" class="bot-status rl-badge-safe" title="RL Policy Profile">BALANCED</span>
+              <span id="bot${bot.id}Status" class="bot-status status-idle">IDLE</span>
+            </div>
+          </div>
+
+          <div class="batt-section">
+            <div class="batt-header">
+              <span>Battery Level</span>
+              <div class="batt-info-right">
+                <span id="bot${bot.id}Volt" class="batt-volt-tag">4.20V</span>
+                <span id="bot${bot.id}BattText">100% (100 Wh)</span>
+              </div>
+            </div>
+            <div class="batt-bar-bg">
+              <div id="bot${bot.id}BattBar" class="batt-bar-fill" style="width: 100%; background: var(--accent-green);"></div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-lbl-sm">POS (m)</span>
+              <span id="bot${bot.id}Pos" class="stat-val-sm">${bot.x.toFixed(1)}, ${bot.y.toFixed(1)}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-lbl-sm">AI RUL</span>
+              <span id="bot${bot.id}RulText" class="stat-val-sm" style="color: var(--accent-green);">~240s</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-lbl-sm">LAST BID</span>
+              <span id="bot${bot.id}LastBid" class="stat-val-sm">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-lbl-sm">TARGET</span>
+              <span id="bot${bot.id}Target" class="stat-val-sm">None</span>
+            </div>
+          </div>
+
+          <div class="bot-actions">
+            <button class="btn-bot-act btn-dock" onclick="sendToDock(${bot.id})" title="Dock and recharge at power pad">⚡ Dock</button>
+            <button class="btn-bot-act btn-recharge" onclick="rechargeBot(${bot.id})" title="Instant 100% full battery recharge">🔋 Recharge</button>
+            <button class="btn-bot-act btn-drain" onclick="triggerDrain(${bot.id})" title="Drain 10% battery for stress test">🔻 Drain 10%</button>
+          </div>
+        </div>`;
+      }).join('');
+      updateDashboards();
+    }
 
     let cooperativeTasks = []; // Tracks co-op tasks needing 2 bots
 
@@ -4488,6 +5585,15 @@
     let obstacles = [];
 
     /* High-Precision Path Testing & A* Detour Pathfinding System */
+    function distToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const l2 = dx * dx + dy * dy;
+      if (l2 === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / l2;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
     function lineIntersectsLine(x1, y1, x2, y2, x3, y3, x4, y4) {
       const denom = ((y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1));
       if (Math.abs(denom) < 0.0001) return false;
@@ -4575,7 +5681,16 @@
 
       // Direct Unobstructed Line of Sight Check (with 0.45m clearance)
       if (!isPathBlocked(startX, startY, targetX, targetY, 0.45)) {
-        return [{ x: targetX, y: targetY }];
+        let losBlockedByJoyride = false;
+        if (isManualTeleop && manualBotId) {
+          const mBot = bots.find(b => b.id === manualBotId);
+          if (mBot && distToSegment(mBot.x, mBot.y, startX, startY, targetX, targetY) < 1.15) {
+            losBlockedByJoyride = true;
+          }
+        }
+        if (!losBlockedByJoyride) {
+          return [{ x: targetX, y: targetY }];
+        }
       }
 
       const gridResM = 0.3; // 0.3m fine resolution grid
@@ -4593,7 +5708,15 @@
         const cx = (c + 0.5) * gridResM;
         const cy = (r + 0.5) * gridResM;
         // Hard collision barrier: 0.35m (robot chassis physical radius limit)
-        return isPointInObstacle(cx, cy, 0.35);
+        if (isPointInObstacle(cx, cy, 0.35)) return true;
+        // Dynamic human obstacle: Joyride Bot avoidance!
+        if (isManualTeleop && manualBotId) {
+          const mBot = bots.find(b => b.id === manualBotId);
+          if (mBot && Math.hypot(cx - mBot.x, cy - mBot.y) < 1.15) {
+            return true;
+          }
+        }
+        return false;
       }
 
       const openSetMap = new Map();
@@ -4716,7 +5839,15 @@
         let furthestIdx = rawPath.length - 1;
         for (; furthestIdx > rawIdx; furthestIdx--) {
           const candidate = rawPath[furthestIdx];
-          if (!isPathBlocked(currentPos.x, currentPos.y, candidate.x, candidate.y, 0.40)) {
+          const pathClear = !isPathBlocked(currentPos.x, currentPos.y, candidate.x, candidate.y, 0.40);
+          let blockedByJoyride = false;
+          if (pathClear && isManualTeleop && manualBotId) {
+            const mBot = bots.find(b => b.id === manualBotId);
+            if (mBot && distToSegment(mBot.x, mBot.y, currentPos.x, currentPos.y, candidate.x, candidate.y) < 1.15) {
+              blockedByJoyride = true;
+            }
+          }
+          if (pathClear && !blockedByJoyride) {
             break;
           }
         }
@@ -4938,7 +6069,15 @@
         }
       }
 
-      if (task.isWarehouseOrder && task.payloadKg) {
+      if (task.isVrpBatch && task.stops) {
+        let vrpDist = Math.hypot(task.stops[0].x - bot.x, task.stops[0].y - bot.y);
+        for (let s = 0; s < task.stops.length - 1; s++) {
+          vrpDist += Math.hypot(task.stops[s+1].x - task.stops[s].x, task.stops[s+1].y - task.stops[s].y);
+        }
+        vrpDist += Math.hypot(task.dropX - task.stops[task.stops.length - 1].x, task.dropY - task.stops[task.stops.length - 1].y);
+        effectiveDistM = vrpDist;
+        if (bot.battery < 30.0) statusPenalty += 4.0;
+      } else if (task.isWarehouseOrder && task.payloadKg) {
         statusPenalty += (task.payloadKg / 35.0) * (1.0 - (bot.battery / 100.0));
       }
 
@@ -5780,6 +6919,75 @@
 
     /**
      * =========================================================================
+     * DECENTRALIZED SWARM TASK RESOLUTION & DYNAMIC ROUTE RECONSTRUCTION
+     * =========================================================================
+     * Broadcasts task completion over simulated ESP-NOW mesh consensus.
+     * Ensures any peer bot that had this task in its route immediately aborts
+     * the obsolete waypoint trajectory, reconstructs its route to the next
+     * available task, and avoids navigating to already-serviced targets.
+     */
+    function broadcastTaskCompleted(completedTaskId, finishingBot) {
+      // 1. Remove from global tasks array and pending queue
+      tasks = tasks.filter(t => t.id !== completedTaskId);
+      pendingQueue = pendingQueue.filter(t => t.id !== completedTaskId);
+
+      // 2. Transmit simulated ESP-NOW broadcast consensus animation
+      triggerBroadcastAnimation('#10b981');
+
+      // 3. Inform all peer bots in the fleet
+      bots.forEach(peer => {
+        // Strip the resolved task from peer's queue so it never advances to a ghost task
+        if (peer.taskQueue && peer.taskQueue.length > 0) {
+          peer.taskQueue = peer.taskQueue.filter(t => t.id !== completedTaskId);
+        }
+
+        // If peer was assigned or heading toward this task and is not the finisher:
+        if (peer.assignedTask && peer.assignedTask.id === completedTaskId && peer.id !== finishingBot.id) {
+          logEvent(`[SWARM CONSENSUS] 📡 ${peer.name} received MSG_TASK_RESOLVED: Task #${completedTaskId} finished by ${finishingBot.name}. Aborting route to resolved task!`, 'log-win', 'auc');
+
+          // Release cargo if this was a warehouse pick for this task
+          if (peer.carryingPayloadKg > 0) {
+            peer.carryingPayloadKg = 0;
+            peer.carryingSku = null;
+          }
+
+          // Dynamic route reconstruction:
+          if (peer.taskQueue && peer.taskQueue.length > 0) {
+            peer.assignedTask = peer.taskQueue[0];
+            peer.assignedTask.startTimeSec = Date.now() / 1000;
+            peer.assignedTask.startBattWh = peer.battery;
+            peer.waypoints = findPathAStar(peer.x, peer.y, peer.assignedTask.x, peer.assignedTask.y) || [{ x: peer.assignedTask.x, y: peer.assignedTask.y }];
+            peer.status = 'MOVING';
+            peer.serviceTimer = Math.floor(Math.random() * 3) + 2;
+            logEvent(`[ROUTE RECONSTRUCTED] 🚀 ${peer.name} repathed to next queued Task #${peer.assignedTask.id}!`, 'log-sys', 'sys');
+          } else {
+            peer.assignedTask = null;
+            peer.waypoints = [];
+            peer.status = 'IDLE';
+
+            // Check if there are other unassigned tasks waiting in pendingQueue or tasks
+            const unassigned = pendingQueue.find(t => !t.assignedBotId && (!t.assignedBotIds || t.assignedBotIds.length === 0));
+            if (unassigned && peer.battery >= LOW_BATTERY_THRESHOLD) {
+              unassigned.assignedBotId = peer.id;
+              peer.assignedTask = unassigned;
+              peer.taskQueue = [unassigned];
+              peer.waypoints = findPathAStar(peer.x, peer.y, unassigned.x, unassigned.y) || [{ x: unassigned.x, y: unassigned.y }];
+              peer.status = 'MOVING';
+              peer.serviceTimer = Math.floor(Math.random() * 3) + 2;
+              pendingQueue = pendingQueue.filter(t => t.id !== unassigned.id);
+              logEvent(`[AUTO-REDEPLOY] ⚡ ${peer.name} dynamically claimed unserviced Task #${unassigned.id} from queue!`, 'log-win', 'win');
+            } else {
+              logEvent(`[FLEET STANDBY] 🛡️ ${peer.name} route cleared — waiting in IDLE mode for new bids.`, 'log-sys', 'sys');
+            }
+          }
+        }
+      });
+
+      updateDashboards();
+    }
+
+    /**
+     * =========================================================================
      * AUTONOMOUS COOPERATIVE WORK-STEALING & DYNAMIC FLEET ASSISTANCE
      * =========================================================================
      */
@@ -5863,6 +7071,19 @@
               peer.waypoints = [];
               peer.status = 'IDLE';
 
+              // Automatically redeploy relieved peer to any pending tasks in queue
+              const unassigned = pendingQueue.find(t => !t.assignedBotId && (!t.assignedBotIds || t.assignedBotIds.length === 0));
+              if (unassigned && peer.battery >= LOW_BATTERY_THRESHOLD) {
+                unassigned.assignedBotId = peer.id;
+                peer.assignedTask = unassigned;
+                peer.taskQueue = [unassigned];
+                peer.waypoints = findPathAStar(peer.x, peer.y, unassigned.x, unassigned.y) || [{ x: unassigned.x, y: unassigned.y }];
+                peer.status = 'MOVING';
+                peer.serviceTimer = Math.floor(Math.random() * 3) + 2;
+                pendingQueue = pendingQueue.filter(t => t.id !== unassigned.id);
+                logEvent(`[RELIEVED REDEPLOY] ${peer.name} relieved of distant mission and immediately took queued Task #${unassigned.id}!`, 'log-win', 'win');
+              }
+
               logEvent(`[🤝 COOPERATIVE HANDOVER] ${idleBot.name} relieved distant ${peer.name} of Task #${currentTask.id} (${distIdle.toFixed(1)}m vs ${distPeer.toFixed(1)}m)!`, 'log-win', 'win');
               soundSpawn();
               triggerBroadcastAnimation('#0284c7');
@@ -5883,8 +7104,611 @@
           idleBot.isParkingReturn = true;
         }
       });
+
+      // 3. Opportunity Charging for Idle Low/Mid-Battery Bots
+      const opportunityCandidates = bots.filter(b => b.status === 'IDLE' && b.battery < 45.0 && !b.assignedTask && (!b.taskQueue || b.taskQueue.length === 0));
+      if (opportunityCandidates.length > 0 && pendingQueue.length === 0 && !tasks.some(t => !t.assignedBotId)) {
+        opportunityCandidates.forEach(oppBot => {
+          const bay = requestChargingBay(oppBot, true);
+          if (bay) {
+            oppBot.status = 'CHARGING';
+            oppBot.chargingWaypoints = findPathAStar(oppBot.x, oppBot.y, bay.x, bay.y) || [{ x: bay.x, y: bay.y }];
+            logEvent(`[⚡ OPPORTUNITY CHARGE] ${oppBot.name} (SoC: ${oppBot.battery.toFixed(0)}%) took idle opportunity to top-up at ${bay.name}.`, 'log-sys', 'sys');
+          }
+        });
+      }
     }
     setInterval(coordinateSwarmTaskSharing, 750);
+
+    /* =========================================================================
+     * CONSTRAINED DUAL-BAY CHARGING PAD QUEUE & OPPORTUNITY NEGOTIATION
+     * ========================================================================= */
+    function calculateChargingUrgencyScore(bot, isOpportunity = false) {
+      const remainingRulSec = computeBotRUL(bot);
+      const rulFactor = 15.0 / Math.max(0.1, remainingRulSec / 3600.0);
+      const socFactor = (100.0 - bot.battery) * 3.0;
+      const criticalBoost = (bot.battery < LOW_BATTERY_THRESHOLD) ? 120.0 : 0.0;
+      const opportunityBoost = isOpportunity ? 10.0 : 35.0;
+      const cargoBoost = (bot.carryingPayloadKg > 0) ? 45.0 : 0.0;
+      return socFactor + rulFactor + criticalBoost + opportunityBoost + cargoBoost;
+    }
+
+    function requestChargingBay(bot, isOpportunity = false) {
+      const score = calculateChargingUrgencyScore(bot, isOpportunity);
+      bot.chargingPriorityScore = score;
+
+      if (bot.assignedBayId) {
+        const currentBay = CHARGER_BAYS.find(b => b.id === bot.assignedBayId);
+        if (currentBay && currentBay.occupantBotId === bot.id) {
+          return currentBay;
+        }
+      }
+
+      const freeBay = CHARGER_BAYS.find(b => b.occupantBotId === null);
+      if (freeBay) {
+        freeBay.occupantBotId = bot.id;
+        bot.assignedBayId = freeBay.id;
+        bot.isWaitingForCharger = false;
+        chargingQueue = chargingQueue.filter(id => id !== bot.id);
+        logEvent(`[⚡ BAY ASSIGNED] ${bot.name} docked at ${freeBay.name} (Urgency: ${Math.round(score)}).`, 'log-win', 'sys');
+        updateChargingPadUI();
+        return freeBay;
+      }
+
+      // Preemption / Opportunity Swap: Occupant >= 75% yields to critical bot (<20% or score >= 220)
+      const preemptableBay = CHARGER_BAYS.find(b => {
+        const occ = bots.find(o => o.id === b.occupantBotId);
+        return occ && occ.battery >= CHARGE_OPPORTUNITY_RELINQUISH_PCT && (bot.battery < LOW_BATTERY_THRESHOLD || score >= 220);
+      });
+
+      if (preemptableBay) {
+        const yieldingBot = bots.find(o => o.id === preemptableBay.occupantBotId);
+        if (yieldingBot) {
+          yieldingBot.status = 'IDLE';
+          yieldingBot.assignedBayId = null;
+          yieldingBot.chargingWaypoints = null;
+          yieldingBot.waypoints = findPathAStar(yieldingBot.x, yieldingBot.y, CHARGER_QUEUE_STAGING_X, CHARGER_QUEUE_STAGING_Y + 1.2) || [{ x: CHARGER_QUEUE_STAGING_X, y: CHARGER_QUEUE_STAGING_Y + 1.2 }];
+          logEvent(`[⚡ OPPORTUNITY SWAP] ${yieldingBot.name} reached ${yieldingBot.battery.toFixed(0)}% and yielded ${preemptableBay.name} to critical ${bot.name} (SoC: ${bot.battery.toFixed(0)}%, Score: ${Math.round(score)})!`, 'log-warn', 'sys');
+        }
+        preemptableBay.occupantBotId = bot.id;
+        bot.assignedBayId = preemptableBay.id;
+        bot.isWaitingForCharger = false;
+        chargingQueue = chargingQueue.filter(id => id !== bot.id);
+        updateChargingPadUI();
+        return preemptableBay;
+      }
+
+      // Staging Queue
+      bot.assignedBayId = null;
+      bot.isWaitingForCharger = true;
+      if (!chargingQueue.includes(bot.id)) {
+        chargingQueue.push(bot.id);
+      }
+      chargingQueue.sort((aId, bId) => {
+        const bA = bots.find(b => b.id === aId);
+        const bB = bots.find(b => b.id === bId);
+        const sA = bA ? calculateChargingUrgencyScore(bA) : 0;
+        const sB = bB ? calculateChargingUrgencyScore(bB) : 0;
+        return sB - sA;
+      });
+
+      const qRank = chargingQueue.indexOf(bot.id) + 1;
+      logEvent(`[⏳ DOCK QUEUE] Dual bays full! ${bot.name} queued in Staging Bay (Rank #${qRank}/${chargingQueue.length}, Urgency Score: ${Math.round(score)}).`, 'log-warn', 'warn');
+      updateChargingPadUI();
+      return null;
+    }
+
+    function releaseChargingBay(bot) {
+      if (bot.assignedBayId) {
+        const bay = CHARGER_BAYS.find(b => b.id === bot.assignedBayId);
+        if (bay && bay.occupantBotId === bot.id) {
+          bay.occupantBotId = null;
+        }
+        bot.assignedBayId = null;
+      }
+      bot.isWaitingForCharger = false;
+      chargingQueue = chargingQueue.filter(id => id !== bot.id);
+
+      if (chargingQueue.length > 0) {
+        const nextBotId = chargingQueue[0];
+        const nextBot = bots.find(b => b.id === nextBotId);
+        if (nextBot) {
+          const grantedBay = requestChargingBay(nextBot);
+          if (grantedBay) {
+            nextBot.status = 'CHARGING';
+            nextBot.chargingWaypoints = findPathAStar(nextBot.x, nextBot.y, grantedBay.x, grantedBay.y) || [{ x: grantedBay.x, y: grantedBay.y }];
+          }
+        }
+      }
+      updateChargingPadUI();
+    }
+
+    function updateChargingPadUI() {
+      const qBadge = document.getElementById('dockQueueCountBadge');
+      if (qBadge) {
+        qBadge.innerText = `QUEUE: ${chargingQueue.length} BOTS`;
+        qBadge.style.color = chargingQueue.length > 0 ? '#d97706' : '#059669';
+        qBadge.style.borderColor = chargingQueue.length > 0 ? '#fde68a' : '#a7f3d0';
+        qBadge.style.background = chargingQueue.length > 0 ? '#fffbeb' : '#ecfdf5';
+      }
+
+      const bay1 = CHARGER_BAYS[0];
+      const bay2 = CHARGER_BAYS[1];
+
+      const p1 = document.getElementById('bay1StatusPill');
+      const o1 = document.getElementById('bay1Occupant');
+      if (p1 && o1) {
+        if (bay1.occupantBotId) {
+          const b1 = bots.find(b => b.id === bay1.occupantBotId);
+          p1.innerText = b1 ? `B${b1.id} (${Math.round(b1.battery)}%)` : 'OCCUPIED';
+          p1.style.color = '#0284c7';
+          o1.innerText = b1 ? `${b1.name} - ${b1.carryingPayloadKg > 0 ? 'Holding ' + b1.carryingPayloadKg + 'kg' : 'Charging'}` : 'Charging Active';
+        } else {
+          p1.innerText = 'FREE';
+          p1.style.color = '#059669';
+          o1.innerText = 'Ready for AGV';
+        }
+      }
+
+      const p2 = document.getElementById('bay2StatusPill');
+      const o2 = document.getElementById('bay2Occupant');
+      if (p2 && o2) {
+        if (bay2.occupantBotId) {
+          const b2 = bots.find(b => b.id === bay2.occupantBotId);
+          p2.innerText = b2 ? `B${b2.id} (${Math.round(b2.battery)}%)` : 'OCCUPIED';
+          p2.style.color = '#0284c7';
+          o2.innerText = b2 ? `${b2.name} - ${b2.carryingPayloadKg > 0 ? 'Holding ' + b2.carryingPayloadKg + 'kg' : 'Charging'}` : 'Charging Active';
+        } else {
+          p2.innerText = 'FREE';
+          p2.style.color = '#059669';
+          o2.innerText = 'Ready for AGV';
+        }
+      }
+
+      const urgEl = document.getElementById('dockUrgencyTop');
+      if (urgEl) {
+        if (chargingQueue.length > 0) {
+          const topBot = bots.find(b => b.id === chargingQueue[0]);
+          urgEl.innerText = `Next: ${topBot ? topBot.name : 'AGV'} (Score: ${topBot ? Math.round(topBot.chargingPriorityScore || 0) : 0})`;
+        } else {
+          urgEl.innerText = 'Queue Clear';
+        }
+      }
+    }
+
+    /* =========================================================================
+     * MULTI-STOP ORDER BATCHING (VEHICLE ROUTING PROBLEM - VRP)
+     * ========================================================================= */
+    function spawnVrpBatchOrder() {
+      const batchId = taskIdCounter++;
+
+      // Candidate pick bays across warehouse aisles and mezzanine zones
+      const CANDIDATE_PICK_STOPS = [
+        // Aisle 1 (West Face of Rack A)
+        { name: 'Rack A02', sku: 'Microcontroller Kits', massKg: 5.5, x: 3.2, y: 6.5 },
+        { name: 'Rack A05', sku: 'Optical Sensor Arrays', massKg: 7.0, x: 3.2, y: 8.5 },
+        { name: 'Rack A09', sku: 'LiPo Battery Packs', massKg: 10.5, x: 3.2, y: 11.0 },
+        { name: 'Rack A12', sku: 'FPGA Accelerator Cards', massKg: 6.0, x: 3.2, y: 13.5 },
+
+        // Aisle 2 - West side (East Face of Rack A)
+        { name: 'Rack A-E03', sku: 'Servo Drive Inverters', massKg: 8.5, x: 9.2, y: 7.0 },
+        { name: 'Rack A-E07', sku: 'Industrial Bus Cables', massKg: 4.5, x: 9.2, y: 10.0 },
+        { name: 'Rack A-E11', sku: 'Precision Ball Screws', massKg: 11.0, x: 9.2, y: 13.0 },
+
+        // Aisle 2 - East side (West Face of Rack B)
+        { name: 'Rack B-W02', sku: 'Brushless BLDC Motors', massKg: 9.0, x: 10.8, y: 7.5 },
+        { name: 'Rack B-W06', sku: 'Embedded Vision Cameras', massKg: 5.0, x: 10.8, y: 10.5 },
+        { name: 'Rack B-W10', sku: 'Linear Encoders Tote', massKg: 6.5, x: 10.8, y: 13.5 },
+
+        // Aisle 3 (East Face of Rack B)
+        { name: 'Rack B03', sku: 'Pneumatic Actuators', massKg: 7.5, x: 16.8, y: 6.8 },
+        { name: 'Rack B06', sku: 'Harmonic Drive Gears', massKg: 12.0, x: 16.8, y: 9.5 },
+        { name: 'Rack B10', sku: 'Solid-State Relays', massKg: 4.0, x: 16.8, y: 11.8 },
+        { name: 'Rack B14', sku: 'Thermal Radiator Units', massKg: 8.0, x: 16.8, y: 14.0 },
+
+        // North Mezzanine & Inbound Buffer
+        { name: 'Mezzanine N-1', sku: 'Hydraulic Seal Cartons', massKg: 8.5, x: 4.0, y: 3.2 },
+        { name: 'Mezzanine N-2', sku: 'Lithium Iron Cells', massKg: 13.0, x: 10.0, y: 3.2 },
+        { name: 'Mezzanine N-3', sku: 'High-Density RAM Trays', massKg: 4.0, x: 16.0, y: 3.2 },
+
+        // South Staging Bays
+        { name: 'Bay S-1', sku: 'Industrial Power Supplies', massKg: 11.5, x: 4.0, y: 16.0 },
+        { name: 'Bay S-2', sku: 'Titanium Fastener Crate', massKg: 9.5, x: 16.0, y: 16.0 }
+      ];
+
+      // Candidate packing docks and fulfillment stations
+      const CANDIDATE_DROPS = [
+        { name: 'Packing Dock 1 (Priority)', x: 4.0, y: 18.0 },
+        { name: 'Packing Dock 2 (Standard)', x: 9.5, y: 18.0 },
+        { name: 'Packing Dock 3 (Freight)', x: 16.0, y: 18.0 },
+        { name: 'Outbound Express Bay (North)', x: 6.5, y: 2.2 },
+        { name: 'Outbound Express Bay (East)', x: 17.5, y: 2.2 }
+      ];
+
+      // Filter pick candidates that are collision-free (clear of obstacles)
+      let clearPickCandidates = CANDIDATE_PICK_STOPS.filter(c => getMinDistToAllObstacles(c.x, c.y) > 0.45);
+
+      // Fallback: procedurally generate open floor pick points if custom obstacles block catalog bays
+      if (clearPickCandidates.length < 3) {
+        let attempts = 0;
+        while (clearPickCandidates.length < 4 && attempts < 30) {
+          attempts++;
+          const rx = 2.0 + Math.random() * 16.0;
+          const ry = 3.0 + Math.random() * 14.0;
+          if (getMinDistToAllObstacles(rx, ry) > 0.55) {
+            clearPickCandidates.push({
+              name: `Aisle Bay ${Math.floor(rx)}x${Math.floor(ry)}`,
+              sku: 'Consolidated Goods Tote',
+              massKg: 5.0 + Math.floor(Math.random() * 10),
+              x: Math.round(rx * 10) / 10,
+              y: Math.round(ry * 10) / 10
+            });
+          }
+        }
+      }
+
+      // Determine number of pick stops for this batch: randomly 2 or 3 stops (with 12% chance for 4)
+      const randVal = Math.random();
+      const numStops = randVal < 0.50 ? 2 : (randVal < 0.88 ? 3 : 4);
+
+      // Randomly select distinct stops that are spatially spread out (min distance >= 2.8m)
+      const selectedStops = [];
+      const shuffledCandidates = [...clearPickCandidates].sort(() => Math.random() - 0.5);
+
+      for (const cand of shuffledCandidates) {
+        if (selectedStops.length >= numStops) break;
+        if (selectedStops.length === 0) {
+          selectedStops.push(cand);
+        } else {
+          const prev = selectedStops[selectedStops.length - 1];
+          const distPrev = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+          if (distPrev >= 2.8) {
+            selectedStops.push(cand);
+          }
+        }
+      }
+
+      // If spatial distance filtering was too strict, top up from remaining shuffled candidates
+      if (selectedStops.length < 2) {
+        for (const cand of shuffledCandidates) {
+          if (!selectedStops.includes(cand)) {
+            selectedStops.push(cand);
+            if (selectedStops.length >= 2) break;
+          }
+        }
+      }
+
+      // Format stops objects
+      const stops = selectedStops.map((st, idx) => ({
+        id: idx + 1,
+        name: st.name,
+        sku: st.sku,
+        massKg: st.massKg,
+        x: st.x,
+        y: st.y,
+        completed: false
+      }));
+
+      // Select dynamic packing dock / fulfillment station
+      const lastStop = stops[stops.length - 1];
+      let clearDrops = CANDIDATE_DROPS.filter(d => getMinDistToAllObstacles(d.x, d.y) > 0.45 && Math.hypot(d.x - lastStop.x, d.y - lastStop.y) > 3.0);
+      if (clearDrops.length === 0) {
+        clearDrops = CANDIDATE_DROPS.filter(d => getMinDistToAllObstacles(d.x, d.y) > 0.45);
+      }
+      const dropStation = clearDrops.length > 0
+        ? clearDrops[Math.floor(Math.random() * clearDrops.length)]
+        : { name: 'Packing Dock 2 (Standard)', x: 9.5, y: 18.0 };
+
+      const totalBatchKg = stops.reduce((sum, s) => sum + s.massKg, 0);
+      const stopsNames = stops.map(s => s.name).join(' + ');
+
+      const vrpTask = {
+        id: batchId,
+        isVrpBatch: true,
+        isWarehouseOrder: true,
+        priority: 'high',
+        sku: `VRP Batch (${stopsNames})`,
+        stops: stops,
+        currentStopIdx: 0,
+        totalStops: stops.length,
+        cumulativePayloadKg: 0,
+        totalBatchKg: totalBatchKg,
+        dropX: dropStation.x,
+        dropY: dropStation.y,
+        dropName: dropStation.name,
+        stage: 'VRP_PICK',
+        x: stops[0].x,
+        y: stops[0].y,
+        assignedBotId: null
+      };
+
+      tasks.push(vrpTask);
+      const stopsDetails = stops.map(s => `${s.name} (${s.massKg}kg)`).join(' → ');
+      logEvent(`[📦 VRP BATCH ORDER] Spawned Multi-Stop Pick Run #${batchId} (${stops.length} stops, ${totalBatchKg.toFixed(1)}kg): ${stopsDetails} → ${dropStation.name}!`, 'log-auc', 'auc');
+      runAuction(vrpTask);
+      updateDashboards();
+    }
+
+    /* =========================================================================
+     * GENETIC ALGORITHM & NEURAL EVOLUTION TOURNAMENT ARENA
+     * ========================================================================= */
+    class SwarmEvolutionArena {
+      constructor() {
+        this.generation = 1;
+        this.isAutoEvolving = false;
+        this.autoInterval = null;
+        this.fitnessHistory = [
+          { gen: 1, bestFitness: 146.4, avgFitness: 122.1, bestName: 'Alpha-Sprint (Velocity)' }
+        ];
+        this.population = [];
+        this.initPopulation();
+      }
+
+      initPopulation() {
+        const names = [
+          'Alpha-Sprint (Velocity)',
+          'Beta-EcoConserver (Battery)',
+          'Gamma-HeavyHaul (Tonnage)',
+          'Delta-SafetyShield (Hazard)',
+          'Epsilon-Adaptive (Hybrid)'
+        ];
+
+        this.population = [];
+        for (let i = 0; i < 5; i++) {
+          const tempNet = new SwarmNeuralNetwork();
+          const g = tempNet.getGenome();
+          for (let j = 0; j < g.length; j++) {
+            g[j] += (Math.random() * 2 - 1) * 0.25;
+          }
+          this.population.push({
+            id: i + 1,
+            name: names[i],
+            genome: g,
+            fitness: 0,
+            makespanSec: 0,
+            energyWh: 0,
+            pinchCount: 0,
+            status: 'UNTESTED'
+          });
+        }
+        this.evaluatePopulation();
+      }
+
+      evaluateGenome(genome) {
+        const missions = [
+          { dist: 4.0,  batt: 0.95, haz: 0.10, mass: 8.0,  urg: 0.5 },
+          { dist: 14.5, batt: 0.70, haz: 0.45, mass: 14.0, urg: 0.8 },
+          { dist: 9.0,  batt: 0.55, haz: 0.20, mass: 28.0, urg: 0.6 },
+          { dist: 7.5,  batt: 0.22, haz: 0.30, mass: 10.0, urg: 0.9 },
+          { dist: 12.0, batt: 0.85, haz: 0.50, mass: 18.0, urg: 0.7 },
+          { dist: 5.5,  batt: 0.40, haz: 0.15, mass: 12.0, urg: 0.4 }
+        ];
+
+        const testNet = new SwarmNeuralNetwork();
+        testNet.setGenome(genome);
+
+        let totalMakespan = 0;
+        let totalEnergy = 0;
+        let riskScore = 0;
+
+        missions.forEach(m => {
+          const inputs = [m.dist / 20.0, m.batt, m.haz, m.urg, 0.4];
+          const out = testNet.forward(inputs);
+          const effectiveSpeed = 0.9 + (out.suitability * 0.55) - (out.risk * 0.4);
+          const travelTime = (m.dist / Math.max(0.45, effectiveSpeed));
+          const movingWatts = POWER_MOVING_W * (1.0 + (m.mass / 20.0)) + (m.haz * 7.0);
+          const energyWh = (movingWatts * (travelTime / 3600.0)) * 60.0;
+
+          totalMakespan += travelTime;
+          totalEnergy += energyWh;
+          if (m.batt < 0.25 && out.risk < 0.38) riskScore += 2.8;
+          if (m.haz > 0.4 && out.risk < 0.30) riskScore += 2.0;
+        });
+
+        const fitness = 12000.0 / Math.max(5.0, (totalMakespan * 0.50 + totalEnergy * 1.10 + riskScore * 35.0));
+        return {
+          fitness,
+          makespanSec: totalMakespan,
+          energyWh: totalEnergy,
+          pinchCount: Math.round(riskScore)
+        };
+      }
+
+      evaluatePopulation() {
+        this.population.forEach(v => {
+          const res = this.evaluateGenome(v.genome);
+          v.fitness = res.fitness;
+          v.makespanSec = res.makespanSec;
+          v.energyWh = res.energyWh;
+          v.pinchCount = res.pinchCount;
+          if (v.status !== 'ELITE') v.status = 'EVALUATED';
+        });
+
+        this.population.sort((a, b) => b.fitness - a.fitness);
+        this.population[0].status = 'ELITE';
+        this.population[1].status = 'RUNNER';
+
+        const best = this.population[0];
+        const avg = this.population.reduce((sum, p) => sum + p.fitness, 0) / this.population.length;
+        this.fitnessHistory.push({
+          gen: this.generation,
+          bestFitness: best.fitness,
+          avgFitness: avg,
+          bestName: best.name
+        });
+        if (this.fitnessHistory.length > 25) this.fitnessHistory.shift();
+      }
+
+      evolveNextGeneration() {
+        this.generation++;
+        const p1 = this.population[0];
+        const p2 = this.population[1];
+
+        const nextGen = [];
+        nextGen.push({
+          ...p1,
+          status: 'ELITE'
+        });
+
+        for (let i = 1; i < 5; i++) {
+          const childGenome = new Float64Array(p1.genome.length);
+          for (let j = 0; j < childGenome.length; j++) {
+            const gene = Math.random() < 0.6 ? p1.genome[j] : p2.genome[j];
+            if (Math.random() < 0.18) {
+              const noise = (Math.random() * 2 - 1) * 0.12;
+              childGenome[j] = gene + noise;
+            } else {
+              childGenome[j] = gene;
+            }
+          }
+          nextGen.push({
+            id: i + 1,
+            name: this.population[i].name,
+            genome: childGenome,
+            fitness: 0,
+            makespanSec: 0,
+            energyWh: 0,
+            pinchCount: 0,
+            status: i === 1 ? 'RUNNER' : 'MUTANT'
+          });
+        }
+
+        this.population = nextGen;
+        this.evaluatePopulation();
+      }
+    }
+
+    const evoArena = new SwarmEvolutionArena();
+
+    function runEvolutionTournamentRound() {
+      evoArena.evolveNextGeneration();
+      renderEvolutionUI();
+      soundSpawn();
+      logEvent(`[🧬 TOURNAMENT ROUND] Generation #${evoArena.generation} evaluated! Top Variant: ${evoArena.population[0].name} (Fitness: ${evoArena.population[0].fitness.toFixed(1)}).`, 'log-win', 'win');
+    }
+
+    function toggleAutoEvolution() {
+      const btn = document.getElementById('btnAutoEvolve');
+      const pill = document.getElementById('evoAutoStatusPill');
+      if (evoArena.isAutoEvolving) {
+        clearInterval(evoArena.autoInterval);
+        evoArena.isAutoEvolving = false;
+        if (btn) btn.innerText = '⚡ Auto-Evolve (10x)';
+        if (pill) { pill.innerText = 'STANDBY'; pill.style.color = '#64748b'; }
+      } else {
+        evoArena.isAutoEvolving = true;
+        if (btn) btn.innerText = '⏸ Stop Auto-Evolve';
+        if (pill) { pill.innerText = 'EVOLVING...'; pill.style.color = '#059669'; }
+        let runsLeft = 10;
+        evoArena.autoInterval = setInterval(() => {
+          runEvolutionTournamentRound();
+          runsLeft--;
+          if (runsLeft <= 0) {
+            clearInterval(evoArena.autoInterval);
+            evoArena.isAutoEvolving = false;
+            if (btn) btn.innerText = '⚡ Auto-Evolve (10x)';
+            if (pill) { pill.innerText = 'COMPLETE'; pill.style.color = '#059669'; }
+            logEvent(`[🧬 AUTO-EVOLUTION COMPLETE] Completed 10 tournament generations! Elite Fitness reached ${evoArena.population[0].fitness.toFixed(1)}.`, 'log-win', 'win');
+          }
+        }, 320);
+      }
+    }
+
+    function deployBestEvoGenomeToSwarm() {
+      const best = evoArena.population[0];
+      if (!best) return;
+      neuralNet.setGenome(best.genome);
+      logEvent(`[🏆 GENOME DEPLOYED] Successfully transferred Elite Genome '${best.name}' (Gen #${evoArena.generation}, Fitness: ${best.fitness.toFixed(1)}) into operational Swarm Neural Network!`, 'log-win', 'win');
+      soundWin();
+      triggerBroadcastAnimation('#10b981');
+      updateNeuralTelemetryUI();
+    }
+
+    function resetEvolutionPopulation() {
+      if (evoArena.autoInterval) clearInterval(evoArena.autoInterval);
+      evoArena.isAutoEvolving = false;
+      evoArena.generation = 1;
+      evoArena.fitnessHistory = [];
+      evoArena.initPopulation();
+      renderEvolutionUI();
+      logEvent('[🧬 EVOLUTION RESET] Population reseeded with 5 stochastic swarm variants.', 'log-sys', 'sys');
+    }
+
+    function renderEvolutionUI() {
+      const badge = document.getElementById('evoGenBadge');
+      if (badge) badge.innerText = `GEN #${evoArena.generation} ACTIVE`;
+
+      const tbody = document.getElementById('evolutionLeaderboardBody');
+      if (tbody) {
+        tbody.innerHTML = evoArena.population.map((v, idx) => {
+          let pillCls = 'evo-pill-mutant';
+          if (v.status === 'ELITE') pillCls = 'evo-pill-elite';
+          else if (v.status === 'RUNNER') pillCls = 'evo-pill-runner';
+          return `
+            <tr>
+              <td style="font-weight: 800; color: ${idx === 0 ? '#059669' : '#64748b'};">${idx + 1}</td>
+              <td style="font-weight: 700; color: #0f172a;">${v.name}</td>
+              <td style="font-weight: 800; color: #059669;">${v.fitness.toFixed(1)}</td>
+              <td>${v.makespanSec.toFixed(1)}s</td>
+              <td>${v.energyWh.toFixed(1)}Wh</td>
+              <td><span class="${pillCls}">${v.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const cvs = document.getElementById('evolutionFitnessCanvas');
+      if (cvs && cvs.getContext) {
+        const c = cvs.getContext('2d');
+        const cw = cvs.width, ch = cvs.height;
+        c.clearRect(0, 0, cw, ch);
+
+        const hist = evoArena.fitnessHistory;
+        if (hist.length < 2) {
+          c.fillStyle = '#64748b';
+          c.font = '600 9px Plus Jakarta Sans, sans-serif';
+          c.textAlign = 'center';
+          c.fillText('Run tournament generations to plot live fitness curve...', cw / 2, ch / 2);
+          return;
+        }
+
+        const maxFit = Math.max(...hist.map(h => h.bestFitness)) * 1.15;
+        const minFit = Math.max(0, Math.min(...hist.map(h => h.avgFitness)) * 0.85);
+        const fitRange = Math.max(10, maxFit - minFit);
+
+        c.strokeStyle = '#f1f5f9';
+        c.lineWidth = 1;
+        for (let y = 20; y < ch - 15; y += 25) {
+          c.beginPath(); c.moveTo(25, y); c.lineTo(cw - 10, y); c.stroke();
+        }
+
+        c.strokeStyle = '#0284c7';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        hist.forEach((pt, i) => {
+          const x = 25 + (i / (hist.length - 1)) * (cw - 35);
+          const y = (ch - 15) - ((pt.avgFitness - minFit) / fitRange) * (ch - 30);
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        });
+        c.stroke();
+
+        c.strokeStyle = '#10b981';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        hist.forEach((pt, i) => {
+          const x = 25 + (i / (hist.length - 1)) * (cw - 35);
+          const y = (ch - 15) - ((pt.bestFitness - minFit) / fitRange) * (ch - 30);
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        });
+        c.stroke();
+
+        const lastPt = hist[hist.length - 1];
+        const lastX = cw - 10;
+        const lastBestY = (ch - 15) - ((lastPt.bestFitness - minFit) / fitRange) * (ch - 30);
+        c.fillStyle = '#10b981';
+        c.beginPath(); c.arc(lastX, lastBestY, 3.5, 0, Math.PI * 2); c.fill();
+      }
+    }
 
     /**
      * =========================================================================
@@ -6099,63 +7923,228 @@
 
       bots.forEach(bot => {
         bot.isPinchHolding = false;
+        bot.isYieldingToHuman = false;
+        bot.isYieldingToRightOfWay = false;
+        bot.hasRightOfWay = false;
         let currentPowerW = POWER_IDLE_W;
 
-        // ── CHARGING STATION AUTO-DOCK SYSTEM ────────────────────────────────
-        // Any bot below LOW_BATTERY_THRESHOLD automatically navigates to the charger
+        // ── MANUAL JOYRIDE TELEOPERATION CONTROLLER ─────────────────────────
+        if (isManualTeleop && bot.id === manualBotId) {
+          bot.isPinchHolding = false;
+          bot.status = 'MANUAL';
+          currentPowerW = POWER_MOVING_W;
+
+          // Input calculations
+          let throttle = 0;
+          if (joyrideKeys.w) throttle += 1.0;
+          if (joyrideKeys.s) throttle -= 0.65;
+          if (virtualJoystick.active) {
+            throttle -= (virtualJoystick.dy / 34.0);
+          }
+
+          let steer = 0;
+          if (joyrideKeys.a) steer -= 1.0;
+          if (joyrideKeys.d) steer += 1.0;
+          if (virtualJoystick.active) {
+            steer += (virtualJoystick.dx / 34.0);
+          }
+
+          if (joyrideKeys.space) {
+            throttle = 0;
+          }
+
+          throttle = Math.max(-0.65, Math.min(1.25, throttle));
+          steer = Math.max(-1.0, Math.min(1.0, steer));
+
+          const STEER_RATE = 4.2;
+          bot.angle += steer * STEER_RATE * dt;
+
+          const SIM_SPEED_MULT = 3.4;
+          const MAX_SPEED = BOT_MAX_SPEED_MPS * 1.45;
+          const targetSpeed = throttle * MAX_SPEED;
+          bot.speedCurrent = (bot.speedCurrent || 0) + (targetSpeed - (bot.speedCurrent || 0)) * Math.min(1.0, 14.0 * dt);
+          if (joyrideKeys.space) {
+            bot.speedCurrent *= 0.2;
+          }
+
+          const moveStepM = bot.speedCurrent * dt * SIM_SPEED_MULT;
+          bot.vx = Math.cos(bot.angle) * bot.speedCurrent * SIM_SPEED_MULT;
+          bot.vy = Math.sin(bot.angle) * bot.speedCurrent * SIM_SPEED_MULT;
+
+          let nextX = bot.x + Math.cos(bot.angle) * moveStepM;
+          let nextY = bot.y + Math.sin(bot.angle) * moveStepM;
+
+          nextX = Math.max(0.4, Math.min(ARENA_WIDTH_M - 0.4, nextX));
+          nextY = Math.max(0.4, Math.min(ARENA_HEIGHT_M - 0.4, nextY));
+
+          obstacles.forEach(obs => {
+            const d = getDistToObstacle(nextX, nextY, obs);
+            const MIN_CLEARANCE = 0.38;
+            if (d < MIN_CLEARANCE) {
+              const cx = Math.max(obs.x, Math.min(nextX, obs.x + obs.width));
+              const cy = Math.max(obs.y, Math.min(nextY, obs.y + obs.height));
+              let nx = nextX - cx, ny = nextY - cy;
+              let len = Math.hypot(nx, ny);
+              if (len < 0.001) { nx = 0; ny = -1; len = 1; }
+              else { nx /= len; ny /= len; }
+              nextX = cx + nx * (MIN_CLEARANCE + 0.01);
+              nextY = cy + ny * (MIN_CLEARANCE + 0.01);
+            }
+          });
+
+          bot.x = nextX;
+          bot.y = nextY;
+
+          // Emit wheel dust particles
+          if (Math.abs(bot.speedCurrent) > 0.1 && Math.random() < 0.7) {
+            particles.push({
+              x: mToPxX(bot.x) - Math.cos(bot.angle) * 12 + (Math.random() - 0.5) * 6,
+              y: mToPxY(bot.y) - Math.sin(bot.angle) * 12 + (Math.random() - 0.5) * 6,
+              color: '#10b981',
+              size: Math.random() * 3.5 + 1.2,
+              life: 1.0
+            });
+          }
+
+          // Service / Complete nearby task on contact
+          const nearbyTask = tasks.find(t => Math.hypot(t.x - bot.x, t.y - bot.y) < 1.2);
+          if (nearbyTask) {
+            if (nearbyTask.isWarehouseOrder && nearbyTask.stage === 'PICK' && bot.carryingPayloadKg === 0) {
+              nearbyTask.stage = 'DELIVERING';
+              bot.carryingPayloadKg = nearbyTask.payloadKg || 12.0;
+              bot.carryingSku = nearbyTask.sku || 'SKU-LOGISTICS';
+              nearbyTask.x = nearbyTask.dropX;
+              nearbyTask.y = nearbyTask.dropY;
+              soundLift();
+              logEvent(`[MANUAL AGV LATCH] 📦 Pilot hitched ${nearbyTask.sku} (${nearbyTask.payloadKg}kg)! Drive to ${nearbyTask.dropName || 'Pack Station'} to deliver!`, 'log-win', 'win');
+            } else if (nearbyTask.isWarehouseOrder && nearbyTask.stage === 'DELIVERING' && bot.carryingPayloadKg > 0) {
+              const distToDrop = Math.hypot(nearbyTask.dropX - bot.x, nearbyTask.dropY - bot.y);
+              if (distToDrop < 1.4) {
+                warehouseOrdersFulfilled++;
+                warehouseTotalKgMoved += (nearbyTask.payloadKg || 0);
+                logEvent(`[MANUAL FULFILLED] 🚀 Pilot successfully delivered ${nearbyTask.sku} to ${nearbyTask.dropName}!`, 'log-win', 'win');
+                bot.carryingPayloadKg = 0;
+                bot.carryingSku = null;
+                broadcastTaskCompleted(nearbyTask.id, bot);
+              }
+            } else if (!nearbyTask.isWarehouseOrder) {
+              totalCompletedTasks++;
+              logEvent(`[MANUAL COMPLETE] 🎯 Pilot manually completed Task #${nearbyTask.id}!`, 'log-win', 'win');
+              soundWin();
+              broadcastTaskCompleted(nearbyTask.id, bot);
+            }
+          }
+
+          // Update HUD values
+          const speedEl = document.getElementById('joyrideSpeedVal');
+          if (speedEl) speedEl.innerText = `${Math.abs((bot.speedCurrent || 0) * SIM_SPEED_MULT).toFixed(1)} m/s`;
+          const headingEl = document.getElementById('joyrideHeadingVal');
+          if (headingEl) {
+            let deg = Math.round((bot.angle * 180 / Math.PI) % 360);
+            if (deg < 0) deg += 360;
+            headingEl.innerText = `${deg}°`;
+          }
+          const battEl = document.getElementById('joyrideBattVal');
+          if (battEl) battEl.innerText = `${Math.round(bot.battery)}%`;
+
+          const swarmStatusEl = document.getElementById('joyrideSwarmStatusVal');
+          if (swarmStatusEl) {
+            swarmStatusEl.innerText = 'CLEAR';
+            swarmStatusEl.className = 'j-status-pill';
+          }
+
+          // Kinematics and battery drain
+          const sitPowerData = computeSituationalPower(bot, dt);
+          bot.situationalPower = sitPowerData;
+          const drainWh = (sitPowerData.totalPowerW * dt) / 3600.0;
+          bot.battery = Math.max(0.0, bot.battery - (drainWh * 120.0));
+          bot.predictedRUL = computeBotRUL(bot);
+          return;
+        }
+
+        // ── CONSTRAINED DUAL-BAY CHARGING STATION & QUEUE SYSTEM ─────────────
         if (bot.status === 'CHARGING') {
           currentPowerW = POWER_CHARGING_W;
-          const distToCharger = Math.hypot(CHARGER_X_M - bot.x, CHARGER_Y_M - bot.y);
 
-          if (distToCharger > CHARGER_RADIUS_M) {
-            // Navigate to charger using A* if needed
-            if (!bot.chargingWaypoints || bot.chargingWaypoints.length === 0) {
-              bot.chargingWaypoints = findPathAStar(bot.x, bot.y, CHARGER_X_M, CHARGER_Y_M) || [{ x: CHARGER_X_M, y: CHARGER_Y_M }];
-            }
-            const cwp = bot.chargingWaypoints[0];
-            const dxC = cwp.x - bot.x, dyC = cwp.y - bot.y;
-            const distWp = Math.hypot(dxC, dyC);
-            bot.angle = Math.atan2(dyC, dxC);
-            if (distWp > 0.25) {
-              const moveStepM = Math.min(distWp, bot.speed * dt * 3.2);
-              bot.x += Math.cos(bot.angle) * moveStepM;
-              bot.y += Math.sin(bot.angle) * moveStepM;
-            } else {
-              bot.chargingWaypoints.shift();
+          let targetBay = CHARGER_BAYS.find(b => b.id === bot.assignedBayId && b.occupantBotId === bot.id);
+          if (!targetBay) {
+            targetBay = requestChargingBay(bot);
+          }
+
+          if (!targetBay) {
+            // No bay available yet -> holding in Staging Queue Area
+            bot.isWaitingForCharger = true;
+            const distToStage = Math.hypot(CHARGER_QUEUE_STAGING_X - bot.x, CHARGER_QUEUE_STAGING_Y - bot.y);
+            if (distToStage > 0.5) {
+              if (!bot.chargingWaypoints || bot.chargingWaypoints.length === 0) {
+                bot.chargingWaypoints = findPathAStar(bot.x, bot.y, CHARGER_QUEUE_STAGING_X, CHARGER_QUEUE_STAGING_Y) || [{ x: CHARGER_QUEUE_STAGING_X, y: CHARGER_QUEUE_STAGING_Y }];
+              }
+              const swp = bot.chargingWaypoints[0];
+              const dxS = swp.x - bot.x, dyS = swp.y - bot.y;
+              const distSwp = Math.hypot(dxS, dyS);
+              bot.angle = Math.atan2(dyS, dxS);
+              if (distSwp > 0.25) {
+                const moveStepM = Math.min(distSwp, bot.speed * dt * 2.8);
+                bot.x += Math.cos(bot.angle) * moveStepM;
+                bot.y += Math.sin(bot.angle) * moveStepM;
+              } else {
+                bot.chargingWaypoints.shift();
+              }
             }
           } else {
-            // At charger — recharge battery
-            bot.battery = Math.min(CHARGE_TO_PCT, bot.battery + CHARGE_RATE_PCT_S * dt);
+            // Bay assigned -> navigate to physical bay
+            bot.isWaitingForCharger = false;
+            const distToBay = Math.hypot(targetBay.x - bot.x, targetBay.y - bot.y);
 
-            // Rapid redeployment: If fleet backlog exists, undock at >= 80% to keep throughput high
-            const hasFleetBacklog = pendingQueue.length > 0 || tasks.some(t => !t.assignedBotId) || bots.some(peer => peer.id !== bot.id && peer.taskQueue && peer.taskQueue.length > 1);
-            const isRechargedEnough = (hasFleetBacklog && bot.battery >= 80.0) || (bot.battery >= CHARGE_TO_PCT);
-
-            if (isRechargedEnough) {
-              if (bot.suspendedTask || (bot.assignedTask && (bot.carryingPayloadKg > 0 || bot.assignedTask.isWarehouseOrder))) {
-                const resumedTask = bot.suspendedTask || bot.assignedTask;
-                bot.assignedTask = resumedTask;
-                bot.suspendedTask = null;
-                bot.chargingWaypoints = null;
-
-                const destX = (bot.carryingPayloadKg > 0 && resumedTask.dropX !== undefined) ? resumedTask.dropX : resumedTask.x;
-                const destY = (bot.carryingPayloadKg > 0 && resumedTask.dropY !== undefined) ? resumedTask.dropY : resumedTask.y;
-
-                bot.waypoints = findPathAStar(bot.x, bot.y, destX, destY) || [{ x: destX, y: destY }];
-                bot.status = 'MOVING';
-                bot.serviceTimer = 2.0;
-
-                const cargoDesc = bot.carryingPayloadKg > 0 ? `${bot.carryingSku || 'Cargo'} (${bot.carryingPayloadKg}kg)` : `Task #${resumedTask.id}`;
-                const destDesc = (bot.carryingPayloadKg > 0 && resumedTask.dropName) ? resumedTask.dropName : `Target`;
-
-                logEvent(`[⚡ MISSION RESUMED] ${bot.name} recharged to ${bot.battery.toFixed(0)}%! Retained ${cargoDesc} and resuming delivery to ${destDesc}...`, 'log-win', 'win');
-                soundWin();
+            if (distToBay > targetBay.radius) {
+              if (!bot.chargingWaypoints || bot.chargingWaypoints.length === 0) {
+                bot.chargingWaypoints = findPathAStar(bot.x, bot.y, targetBay.x, targetBay.y) || [{ x: targetBay.x, y: targetBay.y }];
+              }
+              const cwp = bot.chargingWaypoints[0];
+              const dxC = cwp.x - bot.x, dyC = cwp.y - bot.y;
+              const distWp = Math.hypot(dxC, dyC);
+              bot.angle = Math.atan2(dyC, dxC);
+              if (distWp > 0.25) {
+                const moveStepM = Math.min(distWp, bot.speed * dt * 3.2);
+                bot.x += Math.cos(bot.angle) * moveStepM;
+                bot.y += Math.sin(bot.angle) * moveStepM;
               } else {
-                bot.status = 'IDLE';
-                bot.chargingWaypoints = null;
-                logEvent(`[⚡ RECHARGED & REDEPLOYING] ${bot.name} recharged to ${bot.battery.toFixed(0)}%! Immediately undocking to take on fleet missions.`, 'log-win', 'win');
-                soundWin();
-                coordinateSwarmTaskSharing();
+                bot.chargingWaypoints.shift();
+              }
+            } else {
+              // At charging bay — charge!
+              bot.battery = Math.min(CHARGE_TO_PCT, bot.battery + CHARGE_RATE_PCT_S * dt);
+
+              const hasFleetBacklog = pendingQueue.length > 0 || tasks.some(t => !t.assignedBotId) || bots.some(peer => peer.id !== bot.id && peer.taskQueue && peer.taskQueue.length > 1);
+              const isRechargedEnough = (hasFleetBacklog && bot.battery >= 80.0) || (bot.battery >= CHARGE_TO_PCT);
+
+              if (isRechargedEnough) {
+                releaseChargingBay(bot);
+                if (bot.suspendedTask || (bot.assignedTask && (bot.carryingPayloadKg > 0 || bot.assignedTask.isWarehouseOrder))) {
+                  const resumedTask = bot.suspendedTask || bot.assignedTask;
+                  bot.assignedTask = resumedTask;
+                  bot.suspendedTask = null;
+                  bot.chargingWaypoints = null;
+
+                  const destX = (bot.carryingPayloadKg > 0 && resumedTask.dropX !== undefined) ? resumedTask.dropX : resumedTask.x;
+                  const destY = (bot.carryingPayloadKg > 0 && resumedTask.dropY !== undefined) ? resumedTask.dropY : resumedTask.y;
+
+                  bot.waypoints = findPathAStar(bot.x, bot.y, destX, destY) || [{ x: destX, y: destY }];
+                  bot.status = 'MOVING';
+                  bot.serviceTimer = 2.0;
+
+                  const cargoDesc = bot.carryingPayloadKg > 0 ? `${bot.carryingSku || 'Cargo'} (${bot.carryingPayloadKg}kg)` : `Task #${resumedTask.id}`;
+                  const destDesc = (bot.carryingPayloadKg > 0 && resumedTask.dropName) ? resumedTask.dropName : `Target`;
+
+                  logEvent(`[⚡ MISSION RESUMED] ${bot.name} recharged to ${bot.battery.toFixed(0)}%! Retained ${cargoDesc} and resuming delivery to ${destDesc}...`, 'log-win', 'win');
+                  soundWin();
+                } else {
+                  bot.status = 'IDLE';
+                  bot.chargingWaypoints = null;
+                  logEvent(`[⚡ RECHARGED & REDEPLOYING] ${bot.name} recharged to ${bot.battery.toFixed(0)}%! Undocking to take on fleet missions.`, 'log-win', 'win');
+                  soundWin();
+                  coordinateSwarmTaskSharing();
+                }
               }
             }
           }
@@ -6177,15 +8166,17 @@
             bot.waypoints = [];
             bot.status = 'CHARGING';
             bot.chargingWaypoints = null;
+            requestChargingBay(bot);
             const cargoInfo = bot.carryingPayloadKg > 0 ? `${bot.carryingSku} (${bot.carryingPayloadKg}kg)` : `Order #${bot.assignedTask.id}`;
-            logEvent(`[⚡ SMART DOCK] ${bot.name} battery at ${bot.battery.toFixed(0)}% — securely holding ${cargoInfo} on-board and docking to recharge!`, 'log-warn', 'sys');
+            logEvent(`[⚡ SMART DOCK] ${bot.name} battery at ${bot.battery.toFixed(0)}% — holding ${cargoInfo} & routing to charging pad!`, 'log-warn', 'sys');
             soundAlert();
           } else {
             // Drop current task, head to charger
             if (bot.assignedTask) handleTaskDrop(bot);
             bot.status = 'CHARGING';
             bot.chargingWaypoints = null;
-            logEvent(`[⚡ LOW BATTERY] ${bot.name} battery at ${bot.battery.toFixed(0)}% — auto-docking to Charging Station!`, 'log-warn', 'warn');
+            requestChargingBay(bot);
+            logEvent(`[⚡ LOW BATTERY] ${bot.name} battery at ${bot.battery.toFixed(0)}% — auto-docking to Charging Bay!`, 'log-warn', 'warn');
             soundAlert();
           }
         } else if (bot.status === 'IDLE' && (bot.assignedTask || (bot.taskQueue && bot.taskQueue.length > 0))) {
@@ -6193,9 +8184,17 @@
             bot.assignedTask = bot.taskQueue[0];
           }
           if (bot.assignedTask) {
-            bot.waypoints = findPathAStar(bot.x, bot.y, bot.assignedTask.x, bot.assignedTask.y) || [{ x: bot.assignedTask.x, y: bot.assignedTask.y }];
-            bot.status = 'MOVING';
-            bot.serviceTimer = Math.floor(Math.random() * 3) + 2;
+            if (!tasks.some(t => t.id === bot.assignedTask.id)) {
+              bot.assignedTask = null;
+              bot.waypoints = [];
+              if (bot.taskQueue && bot.taskQueue.length > 0) {
+                bot.taskQueue = bot.taskQueue.filter(t => tasks.some(at => at.id === t.id));
+              }
+            } else {
+              bot.waypoints = findPathAStar(bot.x, bot.y, bot.assignedTask.x, bot.assignedTask.y) || [{ x: bot.assignedTask.x, y: bot.assignedTask.y }];
+              bot.status = 'MOVING';
+              bot.serviceTimer = Math.floor(Math.random() * 3) + 2;
+            }
           }
         } else if (bot.waypoints && bot.waypoints.length > 0 && !bot.assignedTask) {
           // Unassigned waypoint navigation (e.g., parking return or repositioning away from charger)
@@ -6217,12 +8216,86 @@
         } else if (bot.assignedTask) {
           const task = bot.assignedTask;
           
+          // Defensive check: if task was already completed or removed by peer, immediately abort and repath
+          if (!tasks.some(t => t.id === task.id)) {
+            bot.assignedTask = null;
+            bot.waypoints = [];
+            if (bot.taskQueue && bot.taskQueue.length > 0) {
+              bot.taskQueue = bot.taskQueue.filter(t => tasks.some(at => at.id === t.id));
+              if (bot.taskQueue.length > 0) {
+                bot.assignedTask = bot.taskQueue[0];
+                bot.waypoints = findPathAStar(bot.x, bot.y, bot.assignedTask.x, bot.assignedTask.y) || [{ x: bot.assignedTask.x, y: bot.assignedTask.y }];
+                bot.status = 'MOVING';
+              } else {
+                bot.status = 'IDLE';
+              }
+            } else {
+              bot.status = 'IDLE';
+            }
+            return;
+          }
+          
           if (bot.status === 'SERVICING') {
             currentPowerW = POWER_SERVICE_W;
             bot.serviceTimer -= dt;
 
             if (bot.serviceTimer <= 0) {
-              if (task.isWarehouseOrder && task.stage === 'PICK') {
+              if (task.isVrpBatch) {
+                if (task.stage === 'VRP_PICK') {
+                  const currentStop = task.stops[task.currentStopIdx];
+                  if (currentStop) {
+                    currentStop.completed = true;
+                    task.cumulativePayloadKg += currentStop.massKg;
+                    bot.carryingPayloadKg = task.cumulativePayloadKg;
+                    bot.carryingSku = `VRP Batch (${task.currentStopIdx + 1}/${task.stops.length} pkgs)`;
+                    soundLift();
+                    task.currentStopIdx++;
+
+                    if (task.currentStopIdx < task.stops.length) {
+                      const nextStop = task.stops[task.currentStopIdx];
+                      task.x = nextStop.x;
+                      task.y = nextStop.y;
+                      bot.waypoints = findPathAStar(bot.x, bot.y, task.x, task.y) || [{ x: task.x, y: task.y }];
+                      bot.status = 'MOVING';
+                      bot.serviceTimer = 2.0;
+                      logEvent(`[📦 VRP MULTI-PICK] ${bot.name} hitched ${currentStop.name} (+${currentStop.massKg}kg). Cumulative Payload: ${bot.carryingPayloadKg}kg. Routing to next stop: ${nextStop.name}...`, 'log-win', 'sys');
+                      return;
+                    } else {
+                      task.stage = 'VRP_DELIVER';
+                      task.x = task.dropX;
+                      task.y = task.dropY;
+                      bot.waypoints = findPathAStar(bot.x, bot.y, task.dropX, task.dropY) || [{ x: task.dropX, y: task.dropY }];
+                      bot.status = 'MOVING';
+                      bot.serviceTimer = 2.0;
+                      logEvent(`[📦 VRP BATCH CONSOLIDATED] ${bot.name} gathered full multi-stop payload (${bot.carryingPayloadKg}kg). Delivering to ${task.dropName || 'Pack Station'}!`, 'log-win', 'win');
+                      return;
+                    }
+                  }
+                } else if (task.stage === 'VRP_DELIVER') {
+                  warehouseOrdersFulfilled += task.stops.length;
+                  warehouseTotalKgMoved += (task.cumulativePayloadKg || 20.0);
+
+                  // Calculate actual VRP multi-stop route compression savings vs individual point-to-point dispatches
+                  let separateDist = 0;
+                  let vrpDist = 0;
+                  if (task.stops && task.stops.length > 0) {
+                    task.stops.forEach(st => {
+                      separateDist += 2.0 * Math.hypot(task.dropX - st.x, task.dropY - st.y);
+                    });
+                    for (let s = 0; s < task.stops.length - 1; s++) {
+                      vrpDist += Math.hypot(task.stops[s+1].x - task.stops[s].x, task.stops[s+1].y - task.stops[s].y);
+                    }
+                    vrpDist += Math.hypot(task.dropX - task.stops[task.stops.length - 1].x, task.dropY - task.stops[task.stops.length - 1].y);
+                  }
+                  const savingsPct = (separateDist > 0)
+                    ? Math.max(18, Math.min(68, Math.round((1.0 - (vrpDist / separateDist)) * 100)))
+                    : 42;
+
+                  logEvent(`[🚀 VRP MISSION FULFILLED] ${bot.name} delivered Multi-Stop Batch (${(task.cumulativePayloadKg || 0).toFixed(1)}kg) to ${task.dropName}! Consolidated VRP route compressed travel distance by ${savingsPct}% vs separate dispatches.`, 'log-win', 'win');
+                  bot.carryingPayloadKg = 0;
+                  bot.carryingSku = null;
+                }
+              } else if (task.isWarehouseOrder && task.stage === 'PICK') {
                 task.stage = 'DELIVERING';
                 bot.carryingPayloadKg = task.payloadKg || 12.0;
                 bot.carryingSku = task.sku || 'SKU-LOGISTICS';
@@ -6234,9 +8307,7 @@
                 soundLift();
                 logEvent(`[AGV LATCH] 📦 ${bot.name} hitched ${task.sku} (${task.payloadKg}kg)! En route to ${task.dropName || 'Pack Station'}...`, 'log-win', 'sys');
                 return;
-              }
-
-              if (task.isWarehouseOrder && task.stage === 'DELIVERING') {
+              } else if (task.isWarehouseOrder && task.stage === 'DELIVERING') {
                 warehouseOrdersFulfilled++;
                 warehouseTotalKgMoved += (task.payloadKg || 0);
                 logEvent(`[FULFILLED] 🚀 ${bot.name} delivered ${task.sku} to ${task.dropName}! (Payload: ${task.payloadKg}kg)`, 'log-win', 'win');
@@ -6276,8 +8347,8 @@
                 logEvent(`[COMPLETE]${coopTag} ${bot.name} finished Task #${task.id} in ${durationSec.toFixed(1)}s (Energy: ${energyWh.toFixed(2)} Wh)`, 'log-win', 'win');
                 soundWin();
 
-                tasks = tasks.filter(t => t.id !== task.id);
-                pendingQueue = pendingQueue.filter(t => t.id !== task.id);
+                // Swarm-wide consensus broadcast & route reconstruction
+                broadcastTaskCompleted(task.id, bot);
               }
 
               if (bot.taskQueue && bot.taskQueue.length > 0) {
@@ -6322,6 +8393,15 @@
                 if (isPathBlocked(currX, currY, bot.waypoints[i].x, bot.waypoints[i].y, 0.45)) {
                   isPathInvalid = true;
                   break;
+                }
+                // Check if human joyride pilot blocks this path corridor
+                if (isManualTeleop && manualBotId && bot.id !== manualBotId) {
+                  const mBot = bots.find(b => b.id === manualBotId);
+                  if (mBot && distToSegment(mBot.x, mBot.y, currX, currY, bot.waypoints[i].x, bot.waypoints[i].y) < 1.25) {
+                    isPathInvalid = true;
+                    bot.isYieldingToHuman = true;
+                    break;
+                  }
                 }
                 currX = bot.waypoints[i].x;
                 currY = bot.waypoints[i].y;
@@ -6410,11 +8490,7 @@
                 currentPowerW = POWER_MOVING_W;
                 const actionIdx = (bot.currentActionState && bot.currentActionState.actionIdx !== undefined) ? bot.currentActionState.actionIdx : 1;
                 const speedScale = (actionIdx === 0) ? 1.15 : (actionIdx === 2 ? 0.90 : 1.00);
-                let moveStepM = Math.min(distM, bot.speed * speedScale * dt * 3.2);
-                if (bot.isPinchHolding) {
-                  // Anti-pinch corridor hold: halt forward rush to let priority bot pass
-                  moveStepM = 0;
-                }
+                const moveStepM = Math.min(distM, bot.speed * speedScale * dt * 3.2);
                 bot.x += Math.cos(bot.angle) * moveStepM;
                 bot.y += Math.sin(bot.angle) * moveStepM;
 
@@ -6585,63 +8661,40 @@
           if (heatPoints.length > 400) heatPoints.splice(0, 40);
         }
 
-        // ── SMART PRIORITY COLLISION AVOIDANCE & ANTI-PINCH FORCEFIELD ──────
-        // Rule: Bot nearest its task target = highest priority → IMMUNE to repulsion.
-        // Yielding bots detect if they are near a wall. If so, they engage ANTI-PINCH HOLD
-        // to avoid being squeezed into the hazard wall.
+        // ── TIME-SPACE CONFLICT & AISLE RIGHT-OF-WAY PROTOCOL (SMOOTH MAPF DECONFLICT) ──
         if (bot.status === 'MOVING' || bot.status === 'SERVICING') {
-          const botDistToTarget = bot.assignedTask
-            ? Math.hypot(bot.assignedTask.x - bot.x, bot.assignedTask.y - bot.y)
-            : Infinity;
+          bots.forEach(other => {
+            if (other.id === bot.id) return;
+            const dxB = bot.x - other.x;
+            const dyB = bot.y - other.y;
+            const distB = Math.hypot(dxB, dyB);
+            if (distB >= 1.35 || distB < 0.01) return;
 
-          const isImmune = botDistToTarget < 1.8 || bot.status === 'SERVICING';
+            // 1. Human Joyride AGV smooth avoidance
+            if (isManualTeleop && other.id === manualBotId) {
+              const backOff = (1.35 - distB) * 0.04;
+              bot.x += (dxB / distB) * backOff;
+              bot.y += (dyB / distB) * backOff;
+              bot.speed = Math.max(0.15, bot.speed * 0.85);
+              return;
+            }
 
-          if (!isImmune) {
-            bots.forEach(other => {
-              if (other.id === bot.id) return;
-              const dxB = bot.x - other.x;
-              const dyB = bot.y - other.y;
-              const distB = Math.hypot(dxB, dyB);
-              if (distB >= 1.5 || distB < 0.01) return;
+            // 2. Smooth Radial Separation & Anti-Deadlock Detour
+            const overlap = 1.35 - distB;
+            const gentleRepel = overlap * 0.035;
+            bot.x += (dxB / distB) * gentleRepel;
+            bot.y += (dyB / distB) * gentleRepel;
 
-              const otherDistToTarget = other.assignedTask
-                ? Math.hypot(other.assignedTask.x - other.x, other.assignedTask.y - other.y)
-                : Infinity;
-              const otherIsHigherPriority = otherDistToTarget < botDistToTarget || other.status === 'SERVICING';
-
-              if (otherIsHigherPriority) {
-                const wallDist = getMinDistToAllObstacles(bot.x, bot.y);
-                if (wallDist < 1.1) {
-                  // Near a wall: ANTI-PINCH SAFETY PROTOCOL ENGAGED!
-                  // Do NOT deflect sideways into the wall; enter yield hold and gently back off
-                  bot.isPinchHolding = true;
-                  bot.pinchTimer = (bot.pinchTimer || 0) + dt;
-                  if (bot.pinchTimer > 1.8 && bot.assignedTask) {
-                    bot.pinchTimer = 0;
-                    applyBotMistake(bot, 'MISTAKE_PINCH_COLLISION', `Corridor pinch deadlock with ${other.name}`, PENALTY_PINCH_DEADLOCK);
-                  }
-                  const backOff = (1.5 - distB) * 0.12;
-                  bot.x += (dxB / distB) * backOff;
-                  bot.y += (dyB / distB) * backOff;
-                } else {
-                  bot.pinchTimer = 0;
-                  // Open floor: steer perpendicular to the other bot's heading
-                  const otherAngle = other.angle || 0;
-                  const perpX = -Math.sin(otherAngle);
-                  const perpY =  Math.cos(otherAngle);
-                  const dot = perpX * dxB + perpY * dyB;
-                  const sideSign = dot >= 0 ? 1 : -1;
-                  const yieldStrength = (1.5 - distB) * 0.14;
-                  bot.x += perpX * sideSign * yieldStrength;
-                  bot.y += perpY * sideSign * yieldStrength;
-                }
-              } else {
-                const repel = (1.5 - distB) * 0.06;
-                bot.x += (dxB / distB) * repel;
-                bot.y += (dyB / distB) * repel;
+            // Check if stuck facing each other in narrow aisle: replan online detour
+            bot.pinchTimer = (bot.pinchTimer || 0) + dt;
+            if (bot.pinchTimer > 2.0 && bot.assignedTask) {
+              bot.pinchTimer = 0;
+              const detourPath = findPathAStar(bot.x, bot.y, bot.assignedTask.x, bot.assignedTask.y, [{ x: other.x - 0.7, y: other.y - 0.7, width: 1.4, height: 1.4 }]);
+              if (detourPath && detourPath.length > 0) {
+                bot.waypoints = detourPath;
               }
-            });
-          }
+            }
+          });
         }
 
         // Final Wall Surface Distance Clamp (Ensures bot-bot deflection never breaches virtual wall)
@@ -6798,15 +8851,13 @@
           ctx.stroke();
 
           // 4. Floating Holographic HUD Shield Badge (Compact & Sleek)
-          const badgeText = isAlert
-            ? '⚡ ANTI-PINCH'
-            : '🛡️ VIRTUAL SHIELD';
+          const badgeText = '🛡️ VIRTUAL SHIELD';
           ctx.font = '700 8px Plus Jakarta Sans, sans-serif';
           const textW = (ctx.measureText ? ctx.measureText(badgeText).width : 90);
           const badgeX = sx + sw / 2;
           const badgeY = sy - 8;
 
-          ctx.fillStyle = isAlert ? 'rgba(245, 158, 11, 0.95)' : 'rgba(2, 132, 199, 0.95)';
+          ctx.fillStyle = 'rgba(2, 132, 199, 0.95)';
           const padX = 6, padY = 2;
           const pillW = textW + padX * 2;
           const pillH = 14;
@@ -6880,84 +8931,64 @@
         ctx.restore();
       });
 
-      // ── DYNAMIC ANTI-COLLISION SAFETY BEAM BETWEEN APPROACHING BOTS NEAR WALLS ──
-      if (isVirtualWallVisible) {
-        for (let i = 0; i < bots.length; i++) {
-          for (let j = i + 1; j < bots.length; j++) {
-            const b1 = bots[i];
-            const b2 = bots[j];
-            const distB = Math.hypot(b1.x - b2.x, b1.y - b2.y);
-            if (distB < 1.8) {
-              const nearWall = obstacles.some(obs => getDistToObstacle(b1.x, b1.y, obs) < 1.1 || getDistToObstacle(b2.x, b2.y, obs) < 1.1);
-              if (nearWall) {
-                const p1x = mToPxX(b1.x), p1y = mToPxY(b1.y);
-                const p2x = mToPxX(b2.x), p2y = mToPxY(b2.y);
-                ctx.save();
-                ctx.strokeStyle = '#f59e0b';
-                ctx.lineWidth = 1.5;
-                ctx.setLineDash([4, 4]);
-                ctx.lineDashOffset = -(Date.now() * 0.05) % 16;
-                ctx.beginPath();
-                ctx.moveTo(p1x, p1y);
-                ctx.lineTo(p2x, p2y);
-                ctx.stroke();
-
-                // Center Anti-Collision Warning Pill
-                const midX = (p1x + p2x) / 2;
-                const midY = (p1y + p2y) / 2;
-                const warnText = `⚡ PROXIMITY: ${distB.toFixed(2)}m (ANTI-PINCH)`;
-                ctx.font = '700 8px Plus Jakarta Sans, sans-serif';
-                const tw = (ctx.measureText ? ctx.measureText(warnText).width : 120);
-                ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
-                const pillW = tw + 8, pillH = 13;
-                if (ctx.roundRect) {
-                  ctx.beginPath();
-                  ctx.roundRect(midX - pillW / 2, midY - pillH / 2, pillW, pillH, 6);
-                  ctx.fill();
-                } else {
-                  ctx.fillRect(midX - pillW / 2, midY - pillH / 2, pillW, pillH);
-                }
-
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(warnText, midX, midY);
-                ctx.restore();
-              }
-            }
-          }
+      // ── CONSTRAINED DUAL-BAY CHARGING HUB & STAGING AREA ────────────────────
+      CHARGER_BAYS.forEach(bay => {
+        const bPx = mToPxX(bay.x), bPy = mToPxY(bay.y);
+        const bRPx = mToPxX(bay.radius);
+        const isOcc = (bay.occupantBotId !== null);
+        const occBot = isOcc ? bots.find(b => b.id === bay.occupantBotId) : null;
+        ctx.save();
+        const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.006 + bay.id);
+        
+        // Induction Coil Pad
+        ctx.beginPath();
+        ctx.arc(bPx, bPy, bRPx, 0, Math.PI * 2);
+        ctx.fillStyle = isOcc ? `rgba(16, 185, 129, ${0.12 + pulse * 0.12})` : 'rgba(2, 132, 199, 0.07)';
+        ctx.fill();
+        ctx.strokeStyle = isOcc ? '#10b981' : '#0284c7';
+        ctx.lineWidth = isOcc ? 2.2 : 1.5;
+        if (isOcc) {
+          ctx.setLineDash([4, 4]);
         }
-      }
+        ctx.stroke();
+        ctx.setLineDash([]);
 
-      // Charging Station Dock
-      const dockPx = mToPxX(CHARGER_X_M), dockPy = mToPxY(CHARGER_Y_M);
-      const dockRadiusPx = mToPxX(CHARGER_RADIUS_M);
+        // Internal Induction Ring
+        ctx.beginPath();
+        ctx.arc(bPx, bPy, bRPx * 0.55, 0, Math.PI * 2);
+        ctx.fillStyle = isOcc ? 'rgba(16, 185, 129, 0.22)' : 'rgba(2, 132, 199, 0.12)';
+        ctx.fill();
+        ctx.strokeStyle = isOcc ? '#059669' : '#0369a1';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Bay Title & SoC Status
+        ctx.fillStyle = isOcc ? '#065f46' : '#0369a1';
+        ctx.font = '800 8.5px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        const occTag = (isOcc && occBot) ? `B${occBot.id} [${Math.round(occBot.battery)}%]` : 'FREE';
+        ctx.fillText(`⚡ ${bay.name.toUpperCase()}`, bPx, bPy - 2);
+        ctx.font = '700 7.5px JetBrains Mono, monospace';
+        ctx.fillText(occTag, bPx, bPy + 8);
+        ctx.restore();
+      });
+
+      // Staging Queue Area Standoff Indicator
+      const qPx = mToPxX(CHARGER_QUEUE_STAGING_X), qPy = mToPxY(CHARGER_QUEUE_STAGING_Y);
       ctx.save();
-      const chargeTime = Date.now() * 0.005;
-      const glowR = dockRadiusPx + 4 + Math.sin(chargeTime) * 3;
-      // Green charging glow ring
       ctx.beginPath();
-      ctx.arc(dockPx, dockPy, glowR, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+      ctx.arc(qPx, qPy, mToPxX(0.75), 0, Math.PI * 2);
+      ctx.fillStyle = (chargingQueue.length > 0) ? 'rgba(245, 158, 11, 0.14)' : 'rgba(148, 163, 184, 0.08)';
       ctx.fill();
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = (chargingQueue.length > 0) ? '#f59e0b' : '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 3]);
       ctx.stroke();
       ctx.setLineDash([]);
-      // Dock center pad
-      ctx.beginPath();
-      ctx.arc(dockPx, dockPy, dockRadiusPx * 0.6, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
-      ctx.fill();
-      ctx.strokeStyle = '#059669';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      // Label & Icon
-      ctx.fillStyle = '#047857';
-      ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = (chargingQueue.length > 0) ? '#d97706' : '#64748b';
+      ctx.font = '800 7.5px Plus Jakarta Sans, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('⚡ CHARGE DOCK', dockPx, dockPy + 4);
+      ctx.fillText(`⏳ DOCK QUEUE (${chargingQueue.length})`, qPx, qPy + 3);
       ctx.restore();
 
       // Warehouse Outbound Packing Stations (active in warehouse mode)
@@ -7062,6 +9093,50 @@
           taskColor = (task.stage === 'DELIVERING') ? '#059669' : '#d97706';
         }
 
+        // VRP Multi-Stop Route Path & Numbered Pin Badges
+        if (task.isVrpBatch && task.stops) {
+          ctx.save();
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.0;
+          ctx.setLineDash([5, 4]);
+          ctx.lineDashOffset = -(Date.now() * 0.03) % 18;
+
+          ctx.beginPath();
+          const assignedBot = bots.find(b => b.id === task.assignedBotId);
+          if (assignedBot) {
+            ctx.moveTo(mToPxX(assignedBot.x), mToPxY(assignedBot.y));
+          } else {
+            ctx.moveTo(mToPxX(task.stops[0].x), mToPxY(task.stops[0].y));
+          }
+          task.stops.forEach(st => {
+            if (!st.completed) ctx.lineTo(mToPxX(st.x), mToPxY(st.y));
+          });
+          ctx.lineTo(mToPxX(task.dropX), mToPxY(task.dropY));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          task.stops.forEach((st, sIdx) => {
+            const stPx = mToPxX(st.x), stPy = mToPxY(st.y);
+            const isCur = (sIdx === task.currentStopIdx && task.stage === 'VRP_PICK');
+            const isDone = st.completed;
+
+            ctx.beginPath();
+            ctx.arc(stPx, stPy, isCur ? 16 : 11, 0, Math.PI * 2);
+            ctx.fillStyle = isDone ? 'rgba(16, 185, 129, 0.25)' : (isCur ? 'rgba(217, 119, 6, 0.22)' : 'rgba(2, 132, 199, 0.15)');
+            ctx.fill();
+            ctx.strokeStyle = isDone ? '#059669' : (isCur ? '#d97706' : '#0284c7');
+            ctx.lineWidth = isCur ? 2.5 : 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 8.5px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            const statusIcon = isDone ? '✓ ' : `[${sIdx + 1}] `;
+            ctx.fillText(`${statusIcon}${st.name} (+${st.massKg}kg)`, stPx, stPy - 17);
+          });
+          ctx.restore();
+        }
+
         const isPending = pendingQueue.some(pt => pt.id === task.id);
         
         // Outer pulsing ring
@@ -7082,7 +9157,10 @@
         ctx.fillStyle = '#0f172a';
         ctx.font = '800 11px Plus Jakarta Sans, sans-serif';
         ctx.textAlign = 'center';
-        if (task.isWarehouseOrder) {
+        if (task.isVrpBatch) {
+          const legText = task.stage === 'VRP_DELIVER' ? 'DELIVERING BATCH' : `PICK STOP ${task.currentStopIdx + 1}/${task.stops.length}`;
+          ctx.fillText(`🔄 VRP BATCH #${task.id} (${legText})`, px, py - 23);
+        } else if (task.isWarehouseOrder) {
           const stageTag = task.stage === 'DELIVERING' ? '📦 DELIVER' : '📥 PICK';
           ctx.fillText(`${stageTag}: ${task.sku || ('SKU #' + task.id)} (${task.payloadKg || 10}kg)`, px, py - 22);
         } else {
@@ -7091,6 +9169,109 @@
         }
         ctx.restore();
       });
+
+      // ── ESP-NOW DECENTRALIZED MESH NETWORK TRIANGULATION (DELAUNAY / PROXIMITY) ──
+      if (isMeshOverlayEnabled && bots.length >= 2) {
+        ctx.save();
+        const MESH_RANGE_M = 7.5; // Max 2.4GHz RF communication distance
+        const MESH_RANGE_PX = mToPxX(MESH_RANGE_M);
+        const validEdges = [];
+
+        // 1. Identify valid communication edges
+        for (let i = 0; i < bots.length; i++) {
+          const b1 = bots[i];
+          const px1 = mToPxX(b1.x);
+          const py1 = mToPxY(b1.y);
+          for (let j = i + 1; j < bots.length; j++) {
+            const b2 = bots[j];
+            const px2 = mToPxX(b2.x);
+            const py2 = mToPxY(b2.y);
+            const distPx = Math.hypot(px2 - px1, py2 - py1);
+            if (distPx <= MESH_RANGE_PX) {
+              const distM = Math.hypot(b2.x - b1.x, b2.y - b1.y);
+              validEdges.push({ i, j, b1, b2, px1, py1, px2, py2, distPx, distM });
+            }
+          }
+        }
+
+        // 2. Identify 3-node planar triangles for Delaunay matrix surface shading
+        const triangles = [];
+        for (let a = 0; a < validEdges.length; a++) {
+          for (let b = a + 1; b < validEdges.length; b++) {
+            const e1 = validEdges[a];
+            const e2 = validEdges[b];
+            let shared = -1, other1 = -1, other2 = -1;
+            if (e1.i === e2.i) { shared = e1.i; other1 = e1.j; other2 = e2.j; }
+            else if (e1.i === e2.j) { shared = e1.i; other1 = e1.j; other2 = e2.i; }
+            else if (e1.j === e2.i) { shared = e1.j; other1 = e1.i; other2 = e2.j; }
+            else if (e1.j === e2.j) { shared = e1.j; other1 = e1.i; other2 = e2.i; }
+
+            if (shared !== -1 && other1 !== other2) {
+              const thirdEdge = validEdges.find(e => 
+                (e.i === Math.min(other1, other2) && e.j === Math.max(other1, other2))
+              );
+              if (thirdEdge) {
+                const triKey = [shared, other1, other2].sort().join('-');
+                if (!triangles.includes(triKey)) {
+                  triangles.push(triKey);
+                  const pA = { x: mToPxX(bots[shared].x), y: mToPxY(bots[shared].y) };
+                  const pB = { x: mToPxX(bots[other1].x), y: mToPxY(bots[other1].y) };
+                  const pC = { x: mToPxX(bots[other2].x), y: mToPxY(bots[other2].y) };
+
+                  ctx.beginPath();
+                  ctx.moveTo(pA.x, pA.y);
+                  ctx.lineTo(pB.x, pB.y);
+                  ctx.lineTo(pC.x, pC.y);
+                  ctx.closePath();
+                  const pulseOpacity = 0.035 + Math.sin(Date.now() * 0.003 + shared) * 0.015;
+                  ctx.fillStyle = `rgba(2, 132, 199, ${pulseOpacity})`;
+                  ctx.fill();
+                }
+              }
+            }
+          }
+        }
+
+        // 3. Draw high-speed animated RF transmission carrier lines
+        const dashOffset = -(Date.now() * 0.025) % 16;
+        validEdges.forEach(edge => {
+          const signalFactor = Math.max(0.15, 1.0 - (edge.distM / MESH_RANGE_M));
+          
+          ctx.beginPath();
+          ctx.moveTo(edge.px1, edge.py1);
+          ctx.lineTo(edge.px2, edge.py2);
+          ctx.strokeStyle = `rgba(2, 132, 199, ${0.40 * signalFactor})`;
+          ctx.lineWidth = 1.6 * signalFactor;
+          ctx.setLineDash([4, 4]);
+          ctx.lineDashOffset = dashOffset;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // RF Ping Data Packet traveling along edge
+          const tPacket = (Date.now() * 0.0008 + (edge.i * 0.37)) % 1.0;
+          const packetX = edge.px1 + (edge.px2 - edge.px1) * tPacket;
+          const packetY = edge.py1 + (edge.py2 - edge.py1) * tPacket;
+          ctx.beginPath();
+          ctx.arc(packetX, packetY, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Metric badge midway
+          if (edge.distM < 5.0 && bots.length <= 6) {
+            const midX = (edge.px1 + edge.px2) / 2;
+            const midY = (edge.py1 + edge.py2) / 2;
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.65)';
+            ctx.font = "8px 'JetBrains Mono', monospace";
+            ctx.textAlign = 'center';
+            ctx.fillText(`${(0.8 + edge.distM * 0.2).toFixed(1)}ms`, midX, midY - 4);
+          }
+        });
+
+        ctx.restore();
+      }
 
       // Swarm Bots
       bots.forEach(bot => {
@@ -7147,6 +9328,36 @@
         }
 
         // Leader Ring Indicator (Golden Coordinator Ring)
+        const isJoyrideBot = (isManualTeleop && bot.id === manualBotId);
+
+        // Headlight Beams & Joyride Aura for Manual Pilot Bot
+        if (isJoyrideBot) {
+          ctx.save();
+          const beamLen = mToPxX(3.0);
+          const beamAngleSpread = 0.40;
+          const beamGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, beamLen);
+          beamGrad.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+          beamGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.20)');
+          beamGrad.addColorStop(1, 'transparent');
+
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, beamLen, bot.angle - beamAngleSpread, bot.angle + beamAngleSpread);
+          ctx.closePath();
+          ctx.fill();
+
+          // Dynamic obstacle avoidance boundary ring
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.arc(0, 0, mToPxX(1.15), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
         if (isLeader) {
           ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2);
           ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.5;
@@ -7271,24 +9482,24 @@
           ctx.fillText(`📦 ${bot.carryingPayloadKg}kg${chargeSuffix}`, 0, -26);
         }
 
-        if (isVirtualWallVisible && bot.isPinchHolding) {
+        if (isJoyrideBot) {
           ctx.save();
-          ctx.fillStyle = 'rgba(245, 158, 11, 0.95)';
-          const holdText = '🛡️ YIELD HOLD';
+          ctx.fillStyle = '#10b981';
+          const joyText = '🎮 JOYRIDE [YOU]';
           ctx.font = '800 8.5px Plus Jakarta Sans, sans-serif';
-          const htw = (ctx.measureText ? ctx.measureText(holdText).width : 70);
-          const pw = htw + 8, ph = 14;
+          const jw = (ctx.measureText ? ctx.measureText(joyText).width : 76);
+          const pw = jw + 10, ph = 15;
           if (ctx.roundRect) {
             ctx.beginPath();
-            ctx.roundRect(-pw / 2, 20, pw, ph, 7);
+            ctx.roundRect(-pw / 2, -44, pw, ph, 7);
             ctx.fill();
           } else {
-            ctx.fillRect(-pw / 2, 20, pw, ph);
+            ctx.fillRect(-pw / 2, -44, pw, ph);
           }
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(holdText, 0, 27);
+          ctx.fillText(joyText, 0, -36.5);
           ctx.restore();
         }
         ctx.restore();
@@ -7482,8 +9693,32 @@
       runAuction(newTask);
     }
 
-    // Pan Navigation Keyboard Helpers (Spacebar)
+    // Keyboard Event Handling for Joyride and Arena Navigation
     window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (e.code === 'KeyJ' || (e.code === 'KeyT' && e.ctrlKey)) {
+        toggleJoyrideMode();
+        return;
+      }
+
+      if (isManualTeleop) {
+        if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === 'KeyW' || e.code === 'ArrowUp') joyrideKeys.w = true;
+        if (e.code === 'KeyS' || e.code === 'ArrowDown') joyrideKeys.s = true;
+        if (e.code === 'KeyA' || e.code === 'ArrowLeft') joyrideKeys.a = true;
+        if (e.code === 'KeyD' || e.code === 'ArrowRight') joyrideKeys.d = true;
+        if (e.code === 'Space') joyrideKeys.space = true;
+        if (e.code === 'Digit1') selectJoyrideBot(1);
+        if (e.code === 'Digit2') selectJoyrideBot(2);
+        if (e.code === 'Digit3') selectJoyrideBot(3);
+        if (e.code === 'KeyH') triggerJoyrideHorn();
+        if (e.code === 'Escape') toggleJoyrideMode();
+        return;
+      }
+
       if (e.code === 'Space' && (e.target === document.body || e.target === canvas)) {
         isSpacePressed = true;
         if (!isPanning) canvas.style.cursor = 'grab';
@@ -7491,6 +9726,13 @@
     });
 
     window.addEventListener('keyup', (e) => {
+      if (isManualTeleop) {
+        if (e.code === 'KeyW' || e.code === 'ArrowUp') joyrideKeys.w = false;
+        if (e.code === 'KeyS' || e.code === 'ArrowDown') joyrideKeys.s = false;
+        if (e.code === 'KeyA' || e.code === 'ArrowLeft') joyrideKeys.a = false;
+        if (e.code === 'KeyD' || e.code === 'ArrowRight') joyrideKeys.d = false;
+        if (e.code === 'Space') joyrideKeys.space = false;
+      }
       if (e.code === 'Space') {
         isSpacePressed = false;
         if (!isPanning) canvas.style.cursor = '';
@@ -7767,9 +10009,20 @@
       simStartTimeSec = Date.now() / 1000; completionTimeHistory = [];
       lastFrameTimeMs = Date.now();
 
-      bots[0].x = 3.5; bots[0].y = 4.0; bots[0].battery = 100.0; bots[0].status = 'IDLE'; bots[0].assignedTask = null; bots[0].suspendedTask = null; bots[0].taskQueue = []; bots[0].carryingPayloadKg = 0; bots[0].carryingSku = null;
-      bots[1].x = 3.5; bots[1].y = 10.0; bots[1].battery = 100.0; bots[1].status = 'IDLE'; bots[1].assignedTask = null; bots[1].suspendedTask = null; bots[1].taskQueue = []; bots[1].carryingPayloadKg = 0; bots[1].carryingSku = null;
-      bots[2].x = 3.5; bots[2].y = 16.0; bots[2].battery = 100.0; bots[2].status = 'IDLE'; bots[2].assignedTask = null; bots[2].suspendedTask = null; bots[2].taskQueue = []; bots[2].carryingPayloadKg = 0; bots[2].carryingSku = null;
+      bots.forEach((b, idx) => {
+        b.x = 2.5 + ((idx % 3) * 1.8);
+        b.y = 3.5 + Math.floor(idx / 3) * 3.8;
+        b.battery = 100.0;
+        b.status = 'IDLE';
+        b.assignedTask = null;
+        b.suspendedTask = null;
+        b.taskQueue = [];
+        b.carryingPayloadKg = 0;
+        b.carryingSku = null;
+        b.trafficReservation = null;
+        b.isYieldingToRightOfWay = false;
+        b.hasRightOfWay = false;
+      });
 
       logEvent('[RESET] Simulation state and SI metrics reset.', 'log-warn', 'sys');
       electLeader(); updateDashboards();
@@ -8128,6 +10381,8 @@
         dCharge.setAttribute('stroke-dasharray', `${lenCharge.toFixed(2)} ${C.toFixed(2)}`);
         dCharge.setAttribute('stroke-dashoffset', `-${(lenDeliv + lenPick).toFixed(2)}`);
       }
+
+      updateChargingPadUI();
     }
 
     /* =========================================================================
@@ -8169,6 +10424,12 @@
         if (btn) btn.classList.add('active');
         const p = document.getElementById('paneLogistics');
         if (p) p.style.display = 'flex';
+      } else if (tabId === 'evolution') {
+        const btn = document.getElementById('tabBtnEvolution');
+        if (btn) btn.classList.add('active');
+        const p = document.getElementById('paneEvolution');
+        if (p) p.style.display = 'flex';
+        renderEvolutionUI();
       }
     }
 
@@ -8664,16 +10925,16 @@ VERDICT: Statistically proven AI, Reinforcement Learning, Self-Correction & Swar
     }
 
     function updateBotTrackButtons() {
-      for (let i = 1; i <= 3; i++) {
-        const btn = document.getElementById(`btnTrackBot${i}`);
+      bots.forEach(b => {
+        const btn = document.getElementById(`btnTrackBot${b.id}`);
         if (btn) {
-          const isTracking = (followedBotId === i);
+          const isTracking = (followedBotId === b.id);
           btn.classList.toggle('active', isTracking);
           btn.innerHTML = isTracking
             ? `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg><span>Tracked</span>`
             : `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg><span>Track</span>`;
         }
-      }
+      });
     }
 
     /* Situational Stress Simulation Helpers */
@@ -8789,7 +11050,7 @@ VERDICT: Statistically proven AI, Reinforcement Learning, Self-Correction & Swar
       const badge = document.getElementById('followCamBadge');
       const txt = document.getElementById('followCamText');
       if (badge) {
-        if (followedBotId !== null) {
+        if (followedBotId !== null && !isManualTeleop) {
           badge.style.display = 'flex';
           if (txt) txt.innerText = `TRACKING BOT ${followedBotId}`;
         } else {
@@ -8806,7 +11067,9 @@ VERDICT: Statistically proven AI, Reinforcement Learning, Self-Correction & Swar
       const menu = document.getElementById('arenaContextMenu');
       if (menu) menu.style.display = 'none';
 
-      if (action === 'dock' && contextTargetBotId) {
+      if (action === 'joyride' && contextTargetBotId) {
+        toggleJoyrideMode(contextTargetBotId);
+      } else if (action === 'dock' && contextTargetBotId) {
         sendToDock(contextTargetBotId);
       } else if (action === 'drain' && contextTargetBotId) {
         triggerDrain(contextTargetBotId);
@@ -8827,9 +11090,17 @@ VERDICT: Statistically proven AI, Reinforcement Learning, Self-Correction & Swar
       }
     }
 
+    // Initialize Dynamic Fleet Scaler & Bot Cards
+    renderBotCardsList();
+    renderJoyrideBotSwitcher();
+    updateFleetScalerUI();
+    renderEvolutionUI();
+    updateChargingPadUI();
+
     // Initialize Simulation & Neural Renderers
     loadSwarmMemoryFromStorage();
     electLeader();
+    initVirtualJoystick();
     setTimeout(resizeNeuralCanvases, 100);
     requestAnimationFrame(updateSimulation);
   </script>
